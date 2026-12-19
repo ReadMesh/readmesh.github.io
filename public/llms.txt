@@ -25,6 +25,13 @@ Important limits: the host's browser is the room, so the host must keep the tab 
 - [AI reading](https://readmesh.github.io/ai-reading-assistant/): An optional Assistant that summarizes and explains the page you are on.
 - [Book clubs](https://readmesh.github.io/book-clubs/): Same chapter, same moment, with margin notes the whole club sees.
 - [Study groups](https://readmesh.github.io/study-groups/): Annotate a shared reading, discuss it, and review every note afterwards.
+- [Read a PDF together](https://readmesh.github.io/read-pdf-together/): Read a PDF simultaneously with friends or colleagues, on the same page.
+- [Classroom reading](https://readmesh.github.io/classroom-reading/): Teach from one page. Students join with a link and no account.
+- [Sharing notes](https://readmesh.github.io/notes-sharing/): Highlights and remarks everyone sees in place, with a review list.
+- [Study rooms](https://readmesh.github.io/study-rooms/): Study together in a room with the text, notes and a call.
+- [Discussion rooms](https://readmesh.github.io/discussion-rooms/): Discuss a document or book with the page open in front of everyone.
+- [Document review tool](https://readmesh.github.io/document-review-tool/): Review a PDF with your team privately. One-time links, protected rooms.
+- [Document review community](https://readmesh.github.io/document-review-community/): Gather reviewers around a paper, policy or draft in one room.
 
 ## Optional
 

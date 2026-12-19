@@ -179,7 +179,7 @@ export const PAGES = [
     related: ['epub-reader', 'audiobook-player', 'collaborative-reading'],
   },
   {
-    slug: 'study-groups', group: 'guide', title: 'Study Group Reading Tool: Read, Annotate, Discuss',
+    slug: 'study-groups', group: 'guide', title: 'Study Together: Study Group Reading Tool | ReadMesh',
     desc: 'Read a paper, chapter or recording together with your study group. Annotate in the margin, ask questions in place, and review every note afterwards. Free, private, no accounts.',
     h1: 'A reading tool for study groups', lead: 'Read the same text, ask questions on the page, and review the notes together.', image: 'pdf-room',
     imageAlt: 'A study group reading a document with highlights and questions in the margin',
@@ -194,6 +194,127 @@ export const PAGES = [
 <h2>An optional helper</h2>
 <p>The <a href="/ai-reading-assistant/">AI Assistant</a> can explain a difficult passage. It is off by default and the <a href="/privacy/">privacy page</a> states exactly what it sends.</p>`,
     related: ['annotations', 'ai-reading-assistant', 'pdf-reader'],
+  },
+  {
+    slug: 'read-pdf-together', group: 'guide', title: 'Read a PDF Together Online, at the Same Time | ReadMesh',
+    desc: 'Read a PDF together online, simultaneously, on the same page. Share a link, no account, no upload to a server. Everyone follows the page and marks it together.',
+    h1: 'Read a PDF together, at the same time', lead: 'Open a PDF, share a link, and everyone reads the same page at the same moment.', image: 'pdf-room',
+    imageAlt: 'Two people reading the same PDF page together with shared highlights',
+    body: `<h2>How to read a PDF simultaneously</h2>
+<p>Choose a PDF, create a reading room and send the link. Each person opens it in their browser and joins with a name. The host holds the file and sends it straight to each guest, so there is nothing to install and no sign-up.</p>
+<h2>Stay on the same page</h2>
+<p>Follow the person who is presenting, or turn following off and read at your own pace. One tap brings you back to the shared page.</p>
+<h2>Mark it together</h2>
+<p>Highlight a passage, add a remark, and see everyone's notes appear as they are written. The <a href="/annotations/">shared annotations</a> are kept in the review list.</p>
+<h2>Works on phones too</h2>
+<p>Zoom, pinch and fit-to-width work on a small screen, and a reading mode hides the controls. See the <a href="/pdf-reader/">PDF reader</a> for the details.</p>
+<h2>Private by design</h2>
+<p>The file goes from your browser to theirs. ReadMesh has no server that stores it. Read <a href="/privacy/">exactly what is and is not seen</a>.</p>`,
+    related: ['pdf-reader', 'collaborative-reading', 'annotations'],
+  },
+  {
+    slug: 'classroom-reading', group: 'guide', title: 'Classroom Reading Tool: Read a Text Together | ReadMesh',
+    desc: 'A free classroom reading tool. Teach from one page, let students join with a link and no account, and review their questions and notes afterwards.',
+    h1: 'A reading tool for the classroom', lead: 'Put the whole class on the same page of a text, without accounts or installs.', image: 'phone-reader',
+    imageAlt: 'A student reading a shared text on a phone in a classroom reading room',
+    body: `<h2>Teach from one page</h2>
+<p>The teacher presents and every student's view moves to the page being discussed. Students can leave the shared page to read ahead and return with one tap.</p>
+<h2>No accounts for students</h2>
+<p>Students open a link on a phone, tablet or laptop and type a name. There is nothing to install, no email to collect and no password to forget.</p>
+<h2>Questions on the page</h2>
+<p>A student highlights the line they do not understand and asks there. Replies stay attached to the passage. After the lesson the review list gathers every question and note in order.</p>
+<h2>Control who joins</h2>
+<p>Each invite link works once by default and expires, and the teacher can allow a whole class for a set time or cancel open links. A <a href="/document-review-tool/">protected room</a> puts each reader's name over the page for graded or confidential material. It discourages copying and cannot stop screenshots.</p>
+<h2>Texts and audio</h2>
+<p>Use a PDF, an EPUB or an audiobook, and read or listen together. See <a href="/study-groups/">study groups</a> for smaller sessions.</p>
+<h2>A note on young learners</h2>
+<p>ReadMesh does not collect student data and has no analytics. Check your school's own rules before using any tool with minors.</p>`,
+    related: ['study-groups', 'annotations', 'pdf-reader'],
+  },
+  {
+    slug: 'notes-sharing', group: 'guide', title: 'Share Notes on a PDF or Book: Highlights and Remarks',
+    desc: 'Share notes, highlights and remarks on a PDF, EPUB or audiobook with the people reading it. Everyone sees them in place, and the review list keeps them in order.',
+    h1: 'Share notes while you read', lead: 'Highlight, bookmark and reply in the margin, and everyone in the room sees it.', image: 'epub-room',
+    imageAlt: 'Shared notes and highlights beside an EPUB page',
+    body: `<h2>Notes on the page itself</h2>
+<p>Select text and add a highlight or a remark. It appears for everyone in the room, attached to the passage, so no one has to guess what a comment refers to.</p>
+<h2>Replies in a thread</h2>
+<p>Anyone can answer a remark. The conversation stays next to the passage it is about.</p>
+<h2>Notes for audiobooks</h2>
+<p>Bookmark a moment in an audiobook and add a remark. Each note shows as a tick on the timeline and jumps everyone to that time.</p>
+<h2>Review and summarise</h2>
+<p>The review list collects every highlight and remark in reading order. Write a summary of a page, a section or the whole text and share it with the room.</p>
+<h2>Who sees your notes</h2>
+<p>Notes live in the reading room, which is held by the host's browser. They are not sent to a ReadMesh server. See <a href="/annotations/">annotations</a> and <a href="/privacy/">privacy</a>.</p>`,
+    related: ['annotations', 'study-groups', 'read-pdf-together'],
+  },
+  {
+    slug: 'study-rooms', group: 'guide', title: 'Online Study Rooms: Study Together, Free | ReadMesh',
+    desc: 'Create an online study room, read the material together, ask questions on the page and talk it through on a call. Study together with friends or classmates, free.',
+    h1: 'Study rooms for reading together', lead: 'Open a room, share the link, and study the same page with your group.', image: 'phone-reader',
+    imageAlt: 'A study room with a document, notes and a call panel',
+    body: `<h2>A room for each subject</h2>
+<p>Make one reading room per course, paper or exam topic. Your sessions are saved in your browser, so you can come back to the same room.</p>
+<h2>Study together, at the same moment</h2>
+<p>Everyone sees the same page. Present to walk the group through a section, then let people read on their own.</p>
+<h2>Talk it through</h2>
+<p>Use the built-in call to speak while you read. The call runs through Jitsi, and you can choose a different Jitsi-compatible host in Settings.</p>
+<h2>Ask for help from an assistant</h2>
+<p>The optional <a href="/ai-reading-assistant/">AI Assistant</a> can explain a difficult passage. It is off until you set it up and only sends the page you are on.</p>
+<h2>Join from anywhere</h2>
+<p>Friends open the link on a phone or laptop. No account is needed. For larger groups see <a href="/study-groups/">study groups</a> and <a href="/classroom-reading/">classroom reading</a>.</p>`,
+    related: ['study-groups', 'classroom-reading', 'discussion-rooms'],
+  },
+  {
+    slug: 'discussion-rooms', group: 'guide', title: 'Discussion Rooms for Documents and Books | ReadMesh',
+    desc: 'Run a discussion room around a document or book. Everyone reads the same page, replies in the margin and talks on a call. Free, private, no accounts.',
+    h1: 'Discussion rooms for what you are reading', lead: 'Talk about a text while everyone is looking at the same page.', image: 'pdf-room',
+    imageAlt: 'A discussion room with a shared page, margin replies and a call',
+    body: `<h2>Discuss with the text open</h2>
+<p>A normal chat loses the page. In a discussion room the document is in front of everyone, so you can point to a line and talk about it.</p>
+<h2>Present, then open the floor</h2>
+<p>The presenter moves everyone to a page. Others can follow, or read ahead and rejoin. Replies thread under each remark.</p>
+<h2>Voice and text</h2>
+<p>Use the call to talk and the margin to write. Quiet readers can reply in writing without taking the floor.</p>
+<h2>A record afterwards</h2>
+<p>The review list keeps the highlights and replies in order, so the discussion can be picked up next week. See <a href="/annotations/">annotations</a>.</p>
+<h2>For clubs, classes and teams</h2>
+<p>Use it for <a href="/book-clubs/">book clubs</a>, <a href="/classroom-reading/">classrooms</a> and <a href="/document-review-tool/">document reviews</a>. Control who joins with one-time, expiring invite links.</p>`,
+    related: ['book-clubs', 'study-rooms', 'collaborative-reading'],
+  },
+  {
+    slug: 'document-review-tool', group: 'guide', title: 'Private Document Review Tool: Review PDFs With a Team',
+    desc: 'A private document review tool. Review a PDF with your team on the same page, comment in the margin and keep the file off any server. One-time invite links and protected rooms.',
+    h1: 'A private tool for reviewing documents together', lead: 'Go through a contract, policy or draft with your team on the same page, without uploading it.', image: 'pdf-room',
+    imageAlt: 'A team reviewing a PDF with comments in the margin',
+    body: `<h2>Review on the same page</h2>
+<p>Open the document, share a link and everyone sees the same page. Highlight a clause, add a remark and the team replies in place. Present when you want to walk through a section.</p>
+<h2>The file is not uploaded to a server</h2>
+<p>The host's browser holds the document and sends it straight to each reviewer. ReadMesh has no server that stores it. There are no accounts and no analytics.</p>
+<h2>Control who gets in</h2>
+<p>Each invite link works for one person by default and expires after 24 hours. The host can allow a few more people, shorten the time or cancel open links at any moment.</p>
+<h2>Protected rooms</h2>
+<p>Switch on a protected room and each reviewer's name is placed over the page, the page hides when the window loses focus, and copy, print and save are blocked. This discourages copying and traces leaks. It cannot stop screenshots or a phone camera, so do not rely on it for secrets that must never be copied.</p>
+<h2>A record of the review</h2>
+<p>The review list collects every highlight and remark in order. Summaries can be written and shared with the room. See <a href="/notes-sharing/">sharing notes</a> and <a href="/privacy/">privacy</a>.</p>`,
+    related: ['annotations', 'notes-sharing', 'privacy'],
+  },
+  {
+    slug: 'document-review-community', group: 'guide', title: 'Document Review Community: Review Together | ReadMesh',
+    desc: 'Build a document review community. Gather reviewers around a paper, policy or draft, read it together in a private room and keep the discussion in the margin.',
+    h1: 'Run a document review community', lead: 'Bring reviewers together around a paper, policy or draft and keep every comment with the text.', image: 'epub-room',
+    imageAlt: 'A group of reviewers commenting on a shared document',
+    body: `<h2>Bring your group to one room</h2>
+<p>Peer reviewers, editors, a standards group or a reading circle can meet in a room, one link away. Nobody needs an account.</p>
+<h2>Many reviewers, one text</h2>
+<p>Each person highlights and replies as they read, and the notes appear for everyone. The host can allow up to 25 people on a single link and set when it expires.</p>
+<h2>Keep the history</h2>
+<p>Come back to the same room later. The host's browser keeps the session, and the review list shows every highlight and remark in order.</p>
+<h2>Private to the group</h2>
+<p>The document is sent from browser to browser, not stored on a ReadMesh server. For tighter control use a <a href="/document-review-tool/">protected room</a>.</p>
+<h2>Where to find readers</h2>
+<p>ReadMesh does not have a public directory of rooms. Share your link with your own group, in your newsletter or on your community channel. For a regular meeting, see <a href="/discussion-rooms/">discussion rooms</a> and <a href="/book-clubs/">book clubs</a>.</p>`,
+    related: ['document-review-tool', 'discussion-rooms', 'notes-sharing'],
   },
   {
     slug: 'how-it-works', group: 'site', title: 'How ReadMesh Works: Peer-to-Peer Reading Rooms',
