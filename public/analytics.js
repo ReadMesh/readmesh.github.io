@@ -1,7 +1,7 @@
-// Optional Google tag for the static information pages only (never loaded by the app or a reading room).
+// Optional Google Analytics 4 tag (gtag.js) for the static information pages only (never loaded by the app or a reading room).
 // Nothing from Google is requested until the visitor presses Accept. Do Not Track and Global Privacy Control count as Decline.
 (function () {
-  var ID = 'GTM-M44L2D78', KEY = 'readmesh.analytics'
+  var ID = 'G-4YFWWM3GTC', KEY = 'readmesh.analytics'
   if (location.hash.indexOf('~') > -1) return // an invite link: never track
   var nav = navigator
   var optedOut = nav.globalPrivacyControl === true || nav.doNotTrack === '1' || window.doNotTrack === '1'
@@ -11,10 +11,12 @@
     if (window.__rmTag) return
     window.__rmTag = true
     window.dataLayer = window.dataLayer || []
-    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+    window.gtag = function () { window.dataLayer.push(arguments) }
+    window.gtag('js', new Date())
+    window.gtag('config', ID, { page_location: location.origin + location.pathname }) // never send a hash or query
     var s = document.createElement('script')
     s.async = true
-    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID
     document.head.appendChild(s)
   }
   function clearCookies() {
