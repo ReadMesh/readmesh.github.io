@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { askAssistant, type AssistantTask } from '../assistant'
 import { getEndpoint } from '../identity'
 import type { Location, PageInfo } from '../types'
@@ -18,11 +18,13 @@ export default function AssistantPanel({ current, onPost, onOpenSettings }: Prop
   const ep = getEndpoint()
   const ready = ep.provider === 'ollama' ? !!ep.model : !!ep.apiKey
 
+  const abort = useRef<AbortController | null>(null)
   const run = async (task: AssistantTask) => {
     if (!current) return
     setBusy(true); setErr(''); setDraft(null)
+    abort.current = new AbortController()
     try {
-      const text = await askAssistant(ep, { task, question, pageText: current.text, label: current.loc.label })
+      const text = await askAssistant(ep, { task, question, pageText: current.text, label: current.loc.label }, abort.current.signal)
       setDraft({ text, loc: current.loc }) // draft stays tied to the page it was made for
     } catch (e) { setErr((e as Error).message) }
     setBusy(false)
@@ -55,7 +57,7 @@ export default function AssistantPanel({ current, onPost, onOpenSettings }: Prop
         <button disabled={busy || !question.trim() || !current} onClick={() => run('check')}>Check my understanding</button>
         <button disabled={busy || !question.trim() || !current} onClick={() => run('ask')}>Ask</button>
       </div>
-      {busy && <p className="hint" role="status"><span className="spinner sm" aria-hidden="true" />Reading the page… {ep.provider === 'ollama' ? 'Local models can take a minute or two.' : ''}</p>}
+      {busy && <p className="hint" role="status"><span className="spinner sm" aria-hidden="true" />Reading the page… {ep.provider === 'ollama' ? 'No time limit for Ollama.' : ''} <button className="link" onClick={() => abort.current?.abort()}>Stop</button></p>}
       {err && <p className="error">{err}</p>}
       {draft && (
         <div className="draft">

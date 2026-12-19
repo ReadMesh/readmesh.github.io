@@ -33,3 +33,17 @@ describe('Ollama API key', () => {
     expect(ollamaHeaders(undefined)).toEqual({})
   })
 })
+
+describe('Ollama has no time limit', () => {
+  it('passes only the reader\'s own signal, and Stop gives a clear message', async () => {
+    const f = vi.fn((_u: unknown, init: RequestInit) => new Promise<Response>((_r, rej) => init.signal?.addEventListener('abort', () => rej(new DOMException('x', 'AbortError')))))
+    vi.stubGlobal('fetch', f)
+    const c = new AbortController()
+    const p = askAssistant({ provider: 'ollama', baseUrl: '', apiKey: '', model: 'm' }, { task: 'summarize', pageText: 'x' }, c.signal)
+    c.abort()
+    await expect(p).rejects.toThrow('Stopped.')
+    const none = vi.fn(async () => ok({ message: { content: 'hi' } })); vi.stubGlobal('fetch', none)
+    await askAssistant({ provider: 'ollama', baseUrl: '', apiKey: '', model: 'm' }, { task: 'summarize', pageText: 'x' })
+    expect((none.mock.calls[0] as unknown as [URL, RequestInit])[1].signal).toBeUndefined()
+  })
+})

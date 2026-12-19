@@ -60,13 +60,13 @@ async function callAnthropic(e: Endpoint, req: ReturnType<typeof buildRequest>) 
   return ((body.content || []) as { type: string; text: string }[]).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim()
 }
 
-async function callOllama(e: Endpoint, req: ReturnType<typeof buildRequest>) {
+async function callOllama(e: Endpoint, req: ReturnType<typeof buildRequest>, signal?: AbortSignal) {
   if (!e.model) throw new Error('choose an Ollama model')
   const r = await fetch(new URL('/api/chat', e.baseUrl || DEFAULT_OLLAMA), {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...ollamaHeaders(e.ollamaKey) },
     body: JSON.stringify({ model: e.model, stream: false, messages: [{ role: 'system', content: req.system }, { role: 'user', content: req.user }] }),
-    signal: AbortSignal.timeout(180000), // local models can be slow on CPU
+    signal, // no time limit: local models can be very slow on CPU. The reader can stop the request.
   })
   const body = await json(r)
   if (r.status === 401 || r.status === 403) throw new Error(`ollama ${r.status}: this address needs a valid API key. Add one in Settings.`)
@@ -75,11 +75,12 @@ async function callOllama(e: Endpoint, req: ReturnType<typeof buildRequest>) {
   return String(body.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim()
 }
 
-export async function askAssistant(e: Endpoint, a: Parameters<typeof buildRequest>[0]): Promise<string> {
+export async function askAssistant(e: Endpoint, a: Parameters<typeof buildRequest>[0], signal?: AbortSignal): Promise<string> {
   const req = buildRequest(a)
   let out: string
-  try { out = e.provider === 'ollama' ? await callOllama(e, req) : await callAnthropic(e, req) }
+  try { out = e.provider === 'ollama' ? await callOllama(e, req, signal) : await callAnthropic(e, req) }
   catch (err) {
+    if (signal?.aborted) throw new Error('Stopped.')
     if (err instanceof TypeError) throw new Error(e.provider === 'ollama'
       ? 'Could not reach Ollama. Is it running, and was it started with OLLAMA_ORIGINS="*" (or this site\'s address)?'
       : 'Could not reach the model endpoint (network or CORS).')
