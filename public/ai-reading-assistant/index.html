@@ -35,7 +35,7 @@
 <p>For PDFs and EPUBs, the Assistant can summarize the current page, explain a hard passage and answer a question about it. You can post an answer to the room as a summary or remark.</p>
 <h2>What data leaves your device</h2>
 <p>This is the only part of ReadMesh that sends reading text to a third party, and only after you set it up and press a button:</p>
-<ul><li><b>Anthropic:</b> the text of the current page and your question go straight from your browser to the Anthropic API with the key you provide. ReadMesh has no server in between.</li><li><b>Ollama on your device:</b> the text goes to a model running on your own computer. Nothing leaves your machine.</li></ul>
+<ul><li><b>Anthropic:</b> the text of the current page and your question go straight from your browser to the Anthropic API with the key you provide. ReadMesh has no server in between.</li><li><b>Ollama on your device:</b> the text goes to a model running on your own computer. Nothing leaves your machine.</li><li><b>Ollama at another address (optional key):</b> if you point the Assistant at an Ollama server elsewhere, such as a hosted Ollama or one behind a login, the text goes to that server instead, and you can add an optional API key. The key is kept in your browser, sent only to that address, and is separate from any Anthropic key.</li></ul>
 <p>Your key is stored in your browser only. The Assistant reads only the page you are on, not the whole document. If you never open Settings and add a key or model, nothing is sent.</p>
 <h2>Limits</h2>
 <ul><li>Audiobooks have no text yet, so the Assistant is not available for audio.</li><li>AI answers can be wrong. Check anything important against the source.</li></ul>

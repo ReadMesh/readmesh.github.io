@@ -154,7 +154,7 @@ export const PAGES = [
 <p>For PDFs and EPUBs, the Assistant can summarize the current page, explain a hard passage and answer a question about it. You can post an answer to the room as a summary or remark.</p>
 <h2>What data leaves your device</h2>
 <p>This is the only part of ReadMesh that sends reading text to a third party, and only after you set it up and press a button:</p>
-<ul><li><b>Anthropic:</b> the text of the current page and your question go straight from your browser to the Anthropic API with the key you provide. ReadMesh has no server in between.</li><li><b>Ollama on your device:</b> the text goes to a model running on your own computer. Nothing leaves your machine.</li></ul>
+<ul><li><b>Anthropic:</b> the text of the current page and your question go straight from your browser to the Anthropic API with the key you provide. ReadMesh has no server in between.</li><li><b>Ollama on your device:</b> the text goes to a model running on your own computer. Nothing leaves your machine.</li><li><b>Ollama at another address (optional key):</b> if you point the Assistant at an Ollama server elsewhere, such as a hosted Ollama or one behind a login, the text goes to that server instead, and you can add an optional API key. The key is kept in your browser, sent only to that address, and is separate from any Anthropic key.</li></ul>
 <p>Your key is stored in your browser only. The Assistant reads only the page you are on, not the whole document. If you never open Settings and add a key or model, nothing is sent.</p>
 <h2>Limits</h2>
 <ul><li>Audiobooks have no text yet, so the Assistant is not available for audio.</li><li>AI answers can be wrong. Check anything important against the source.</li></ul>
@@ -251,7 +251,7 @@ export const PAGES = [
 <p>To find each other, browsers use public signaling relays and STUN servers. They can see connection metadata such as IP addresses and the room identifier. They cannot read documents, audio or notes. If your network blocks direct connections, an optional TURN relay can carry the traffic, still encrypted between the readers.</p>
 <h2>Optional features that involve third parties</h2>
 <ul>
-<li><b>AI Assistant:</b> off until you add a key or choose a model. When you use it, the text of the page you are on and your question go to the provider you chose: Anthropic (directly from your browser, using your own key) or Ollama running on your own device. Nothing is sent unless you press a button. Not available for audio.</li>
+<li><b>AI Assistant:</b> off until you add a key or choose a model. When you use it, the text of the page you are on and your question go to the provider you chose: Anthropic (directly from your browser, using your own key) or Ollama (on your own device by default, or at an address you choose, with an optional key of its own). Nothing is sent unless you press a button. Not available for audio.</li>
 <li><b>Call:</b> uses Jitsi, so voice and video go through Jitsi's servers, not the peer-to-peer link. Only if you start a call.</li>
 </ul>
 <h2>Protected rooms: what they do and do not do</h2>
@@ -279,7 +279,7 @@ export const PAGES = [
       ['Can ReadMesh stop screenshots?', 'No, and no website can. Browsers give a page no way to detect or block screenshots, screen recording or a phone camera. A host can switch on a protected room, which watermarks each reader\'s name over the page, hides the page when the window loses focus, and blocks copy and print. That discourages copying and helps trace leaks. It does not prevent them.'],
       ['Is ReadMesh free?', 'Yes. It is free to use and open source.'],
       ['Is everything completely anonymous?', 'No. Public signaling relays and STUN servers can see connection details such as IP addresses, though never your documents or notes. The privacy page has the full picture.'],
-      ['What does the AI Assistant send, and where?', 'Only after you set it up and press a button, it sends the text of the page you are on and your question to Anthropic (with your own key) or to Ollama on your own computer.'],
+      ['What does the AI Assistant send, and where?', 'Only after you set it up and press a button, it sends the text of the page you are on and your question to Anthropic (with your own key) or to Ollama, which runs on your own computer unless you enter another address (an optional Ollama key is supported for servers that need one).'],
       ['Where can I report a bug or ask for a feature?', 'On the public GitHub issues page, linked from the contact page.'],
     ],
   },

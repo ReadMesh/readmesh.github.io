@@ -10,12 +10,13 @@ export function pid(): string {
 export const getName = () => get('name') ?? ''
 export const setName = (n: string) => set('name', n)
 
-export interface ModelEndpoint { provider: 'anthropic' | 'ollama'; baseUrl: string; apiKey: string; model: string }
+/** `apiKey` belongs to Anthropic only. `ollamaKey` is a separate, optional key for an Ollama address that needs a login, so one provider's key is never sent to the other. */
+export interface ModelEndpoint { provider: 'anthropic' | 'ollama'; baseUrl: string; apiKey: string; model: string; ollamaKey?: string }
 export function getEndpoint(): ModelEndpoint {
-  return { provider: get('provider') === 'ollama' ? 'ollama' : 'anthropic', baseUrl: get('baseUrl') ?? '', apiKey: get('apiKey') ?? '', model: get('model') ?? '' }
+  return { provider: get('provider') === 'ollama' ? 'ollama' : 'anthropic', baseUrl: get('baseUrl') ?? '', apiKey: get('apiKey') ?? '', model: get('model') ?? '', ollamaKey: get('ollamaKey') ?? '' }
 }
 export function setEndpoint(e: ModelEndpoint) {
-  set('provider', e.provider); set('baseUrl', e.baseUrl.trim()); set('apiKey', e.apiKey.trim()); set('model', e.model.trim())
+  set('provider', e.provider); set('baseUrl', e.baseUrl.trim()); set('apiKey', e.apiKey.trim()); set('model', e.model.trim()); set('ollamaKey', (e.ollamaKey ?? '').trim())
 }
 
 /** Jitsi-compatible host used for the Call. Public meet.jit.si now requires a login to open rooms, so this is configurable. */

@@ -36,7 +36,10 @@ export function buildRequest(a: { task: AssistantTask; question?: string; pageTe
   return { system: SYSTEM_PROMPT, user: `Page (${a.label || 'current page'}):\n"""\n${text}\n"""\n\n${TASKS[a.task](q)}` }
 }
 
-export interface Endpoint { provider: 'anthropic' | 'ollama'; baseUrl: string; apiKey: string; model: string }
+export interface Endpoint { provider: 'anthropic' | 'ollama'; baseUrl: string; apiKey: string; model: string; ollamaKey?: string }
+
+/** Optional key for an Ollama address that sits behind a login (for example Ollama's cloud or a reverse proxy). */
+export const ollamaHeaders = (key?: string): Record<string, string> => (key?.trim() ? { authorization: `Bearer ${key.trim()}` } : {})
 const json = (r: Response) => r.json().catch(() => ({}))
 
 async function callAnthropic(e: Endpoint, req: ReturnType<typeof buildRequest>) {
@@ -61,11 +64,12 @@ async function callOllama(e: Endpoint, req: ReturnType<typeof buildRequest>) {
   if (!e.model) throw new Error('choose an Ollama model')
   const r = await fetch(new URL('/api/chat', e.baseUrl || DEFAULT_OLLAMA), {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...ollamaHeaders(e.ollamaKey) },
     body: JSON.stringify({ model: e.model, stream: false, messages: [{ role: 'system', content: req.system }, { role: 'user', content: req.user }] }),
     signal: AbortSignal.timeout(180000), // local models can be slow on CPU
   })
   const body = await json(r)
+  if (r.status === 401 || r.status === 403) throw new Error(`ollama ${r.status}: this address needs a valid API key. Add one in Settings.`)
   if (!r.ok) throw new Error(`ollama ${r.status}: ${body?.error || 'request failed'}`)
   // reasoning models (deepseek-r1) wrap their thinking in <think>…</think>; readers do not need it
   return String(body.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim()
@@ -86,9 +90,9 @@ export async function askAssistant(e: Endpoint, a: Parameters<typeof buildReques
 }
 
 /** Chat-capable models on the user's own Ollama (embedding-only models are left out). */
-export async function ollamaModels(baseUrl: string): Promise<string[]> {
+export async function ollamaModels(baseUrl: string, key?: string): Promise<string[]> {
   try {
-    const r = await fetch(new URL('/api/tags', baseUrl || DEFAULT_OLLAMA), { signal: AbortSignal.timeout(3000) })
+    const r = await fetch(new URL('/api/tags', baseUrl || DEFAULT_OLLAMA), { headers: ollamaHeaders(key), signal: AbortSignal.timeout(5000) })
     const { models = [] } = (await json(r)) as { models?: { name: string; capabilities?: string[] }[] }
     return models
       .filter((m) => !m.capabilities || m.capabilities.includes('completion'))

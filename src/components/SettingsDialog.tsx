@@ -4,6 +4,9 @@ import { THEME_ICON, THEME_LABEL, THEME_ORDER, setThemePref, useTheme } from '..
 import { getCallHost, getEndpoint, getName, getTurn, setCallHost, setEndpoint, setName, setTurn } from '../identity'
 import Icon from './Icon'
 
+/** True for plain-http addresses that are not this device or a private network. */
+const insecureRemote = (url: string) => { try { const u = new URL(url || 'http://localhost'); return u.protocol === 'http:' && !/^(localhost|127\.|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|.*\.local$)/i.test(u.hostname) } catch { return false } }
+
 export default function SettingsDialog({ onClose }: { onClose: () => void }) {
   const [name, setN] = useState(getName())
   const [ep, setEp] = useState(getEndpoint())
@@ -13,8 +16,10 @@ export default function SettingsDialog({ onClose }: { onClose: () => void }) {
   const [models, setModels] = useState<string[] | null>(null)
   useEffect(() => {
     if (ep.provider !== 'ollama') return
-    ollamaModels(ep.baseUrl).then(setModels)
-  }, [ep.provider, ep.baseUrl])
+    setModels(null)
+    const t = setTimeout(() => ollamaModels(ep.baseUrl, ep.ollamaKey).then(setModels), 500) // wait until typing stops
+    return () => clearTimeout(t)
+  }, [ep.provider, ep.baseUrl, ep.ollamaKey])
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', k)
@@ -46,7 +51,7 @@ export default function SettingsDialog({ onClose }: { onClose: () => void }) {
             <h3>Assistant</h3>
             <div className="seg" role="group" aria-label="Model provider">
               <button className={ep.provider === 'anthropic' ? 'on' : ''} aria-pressed={ep.provider === 'anthropic'} onClick={() => setEp({ ...ep, provider: 'anthropic', baseUrl: '', model: '' })}>Anthropic</button>
-              <button className={ep.provider === 'ollama' ? 'on' : ''} aria-pressed={ep.provider === 'ollama'} onClick={() => setEp({ ...ep, provider: 'ollama', baseUrl: '', model: '' })}>Ollama on this device</button>
+              <button className={ep.provider === 'ollama' ? 'on' : ''} aria-pressed={ep.provider === 'ollama'} onClick={() => setEp({ ...ep, provider: 'ollama', baseUrl: '', model: '' })}>Ollama</button>
             </div>
             {ep.provider === 'anthropic' ? (
               <>
@@ -57,8 +62,11 @@ export default function SettingsDialog({ onClose }: { onClose: () => void }) {
               </>
             ) : (
               <>
-                <p className="hint">ReadMesh talks to the Ollama on this device straight from the browser. Start Ollama with <code>OLLAMA_ORIGINS="*" ollama serve</code> so this page may reach it. Local models can take a minute or more per answer.</p>
+                <p className="hint">ReadMesh talks to Ollama straight from the browser (no ReadMesh server). By default that is Ollama on this device. Start Ollama with <code>OLLAMA_ORIGINS="*" ollama serve</code> so this page may reach it. Local models can take a minute or more per answer.</p>
                 <label className="field">Ollama address <small>Leave empty for http://localhost:11434</small><input value={ep.baseUrl} onChange={(e) => setEp({ ...ep, baseUrl: e.target.value })} placeholder="http://localhost:11434" inputMode="url" /></label>
+                <label className="field">API key <small>Optional. Only if your Ollama address needs a login</small><input type="password" value={ep.ollamaKey ?? ''} onChange={(e) => setEp({ ...ep, ollamaKey: e.target.value })} placeholder="Leave empty for Ollama on this device" autoComplete="off" /></label>
+                {ep.ollamaKey && insecureRemote(ep.baseUrl) && <p className="error" role="alert">This address is not secure (http) and not on this device. Your key would travel unencrypted. Use an https address.</p>}
+                {ep.ollamaKey && <p className="hint">The key is stored in this browser only and is sent only to the Ollama address above. It is never shared with the room and is separate from your Anthropic key.</p>}
                 {models === null ? <p className="hint">Looking for models…</p> : models.length === 0 ? <p className="error">No models found. Check that Ollama is running and was started with OLLAMA_ORIGINS set.</p> : (
                   <label className="field">Model
                     <select value={ep.model} onChange={(e) => setEp({ ...ep, model: e.target.value })}>

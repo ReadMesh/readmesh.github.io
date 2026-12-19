@@ -49,3 +49,6 @@ An invite link is `CODE~hostKey~ticket`. The host key lets guests verify the hos
 
 ## Protected rooms
 The host can mark a room *protected* (at creation or later, in the People tab). Each reader's browser then shows a per-reader watermark (name, room code, date), hides the page while the window is not in front, and blocks copy, cut, print, save and the context menu (also inside the EPUB frame). Text selection still works so highlights do. These are **deterrents**: a browser cannot detect or stop screenshots, recording or a camera, and every guest holds the full file. Code: `src/components/ProtectedRoom.tsx`; the host-only switch is the `protect.set` rule in `src/core/hub.ts`.
+
+## Assistant keys
+Anthropic and Ollama use separate keys. The Anthropic key (`apiKey`) is only ever sent to the Anthropic endpoint. Ollama has its own **optional** key (`ollamaKey`, sent as `Authorization: Bearer ...`) for Ollama addresses behind a login, such as a hosted Ollama or a reverse proxy. Both are stored in this browser's localStorage and never shared with the room. Settings warns when a key would be sent over plain http to a non-local address.
