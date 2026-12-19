@@ -228,7 +228,7 @@ export const PAGES = [
 <h2>Texts and audio</h2>
 <p>Use a PDF, an EPUB or an audiobook, and read or listen together. See <a href="/study-groups/">study groups</a> for smaller sessions.</p>
 <h2>A note on young learners</h2>
-<p>ReadMesh does not collect student data and has no analytics. Check your school's own rules before using any tool with minors.</p>`,
+<p>ReadMesh does not collect student data, and the app has no analytics. Check your school's own rules before using any tool with minors.</p>`,
     related: ['study-groups', 'annotations', 'pdf-reader'],
   },
   {
@@ -290,7 +290,7 @@ export const PAGES = [
     body: `<h2>Review on the same page</h2>
 <p>Open the document, share a link and everyone sees the same page. Highlight a clause, add a remark and the team replies in place. Present when you want to walk through a section.</p>
 <h2>The file is not uploaded to a server</h2>
-<p>The host's browser holds the document and sends it straight to each reviewer. ReadMesh has no server that stores it. There are no accounts and no analytics.</p>
+<p>The host's browser holds the document and sends it straight to each reviewer. ReadMesh has no server that stores it. There are no accounts, and the app itself has no analytics.</p>
 <h2>Control who gets in</h2>
 <p>Each invite link works for one person by default and expires after 24 hours. The host can allow a few more people, shorten the time or cancel open links at any moment.</p>
 <h2>Protected rooms</h2>
@@ -328,13 +328,13 @@ export const PAGES = [
 <h2>How peers find each other</h2>
 <p>Browsers need a way to introduce themselves. ReadMesh uses public signaling relays (Nostr) and STUN servers for that. They can see connection details such as IP addresses and the room identifier, but never your documents or notes. If a network blocks direct connections, an optional TURN relay can carry the encrypted traffic.</p>
 <h2>What this means for you</h2>
-<ul><li>No account and no sign-in.</li><li>No analytics and no database of your reading.</li><li>The host keeps the tab open. The room ends when the host leaves.</li></ul>
+<ul><li>No account and no sign-in.</li><li>No analytics inside the app and no database of your reading.</li><li>The host keeps the tab open. The room ends when the host leaves.</li></ul>
 <p>The exact list of what is and is not private is on the <a href="/privacy/">privacy page</a>.</p>`,
     related: ['collaborative-reading', 'features', 'privacy'],
   },
   {
     slug: 'about', group: 'site', title: 'About ReadMesh: A Collaborative Reading and Listening Platform',
-    desc: 'ReadMesh Collaborator is a free, open source, private platform for reading and listening together. It runs in your browser with no accounts and no analytics.',
+    desc: 'ReadMesh Collaborator is a free, open source, private platform for reading and listening together. It runs in your browser with no accounts and no analytics inside the app.',
     h1: 'About ReadMesh', lead: 'Read together. Listen together. Learn together.',
     body: `<h2>What it is</h2>
 <p><b>ReadMesh</b> is the brand. <b>ReadMesh Collaborator</b> is the product: a collaborative reading and listening platform for PDFs, EPUBs and audiobooks. People read the same page, or listen at the same moment, and mark up what matters together.</p>
@@ -362,10 +362,12 @@ export const PAGES = [
   },
   {
     slug: 'privacy', group: 'site', title: 'Privacy: What ReadMesh Does and Does Not See',
-    desc: 'ReadMesh has no accounts, no analytics and no server that stores your files, notes or reading. Here is exactly what stays private, what connection helpers can see, and what the optional AI sends.',
+    desc: 'No accounts, no analytics in the app and no server that stores your files or notes. What stays private, what connection helpers can see, what optional analytics and the AI send.',
     h1: 'Privacy: what ReadMesh does and does not see', lead: 'Plain facts, including the limits.',
     body: `<h2>What ReadMesh does not do</h2>
-<ul><li>No accounts or sign-in.</li><li>No analytics or tracking scripts.</li><li>No ReadMesh server that receives or stores your documents, audio, marks or reading activity.</li></ul>
+<ul><li>No accounts or sign-in.</li><li>No analytics or tracking scripts in the app or in any reading room.</li><li>No ReadMesh server that receives or stores your documents, audio, marks or reading activity.</li></ul>
+<h2 id="analytics">Analytics on these information pages</h2>
+<p>The pages you are reading now (not the app, and never a reading room) can use <b>Google Analytics through Google Tag Manager</b> to count visits. It is <b>off until you press Accept</b> on the banner. Before that, nothing is requested from Google. If you accept, Google receives standard visit data such as the page, your IP address, device and browser details, and may set cookies. It never receives your documents, audio, notes or reading activity, because the app does not load the tag. A Do Not Track or Global Privacy Control setting in your browser counts as Decline. You can change your choice at any time with the link at the bottom of any information page.</p>
 <h2>How your file travels</h2>
 <p>The host's browser sends the file directly to each guest's browser over an encrypted WebRTC peer-to-peer connection. The host keeps the session in their own browser storage. Settings such as zoom, text size and playback speed stay on your device.</p>
 <h2>What connection helpers can see</h2>
