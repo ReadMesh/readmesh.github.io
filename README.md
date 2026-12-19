@@ -57,4 +57,4 @@ Anthropic and Ollama use separate keys. The Anthropic key (`apiKey`) is only eve
 MIT. See [LICENSE](LICENSE). Bundled libraries keep their own licenses (pdf.js: Apache-2.0, epub.js: BSD-2-Clause, Trystero: MIT).
 
 ## Analytics
-The app and reading rooms load no analytics. The static information pages (`public/*/index.html`) load `public/analytics.js`, which requests Google Tag Manager (`GTM-M44L2D78`) **only after the visitor accepts** a banner. Do Not Track and Global Privacy Control count as Decline. The tag is never loaded on `/` (the app) or on any URL carrying an invite (`~`). The change-your-choice link is in every page footer.
+The app and reading rooms load no analytics. The static information pages (`public/*/index.html`) load `public/analytics.js`, which loads the Google Analytics 4 tag (`G-4YFWWM3GTC`, via gtag.js) **only after the visitor accepts** a banner. Do Not Track and Global Privacy Control count as Decline. The tag is never loaded on `/` (the app) or on any URL carrying an invite (`~`). The change-your-choice link is in every page footer.
