@@ -52,3 +52,6 @@ The host can mark a room *protected* (at creation or later, in the People tab). 
 
 ## Assistant keys
 Anthropic and Ollama use separate keys. The Anthropic key (`apiKey`) is only ever sent to the Anthropic endpoint. Ollama has its own **optional** key (`ollamaKey`, sent as `Authorization: Bearer ...`) for Ollama addresses behind a login, such as a hosted Ollama or a reverse proxy. Both are stored in this browser's localStorage and never shared with the room. Settings warns when a key would be sent over plain http to a non-local address.
+
+## License
+MIT. See [LICENSE](LICENSE). Bundled libraries keep their own licenses (pdf.js: Apache-2.0, epub.js: BSD-2-Clause, Trystero: MIT).
