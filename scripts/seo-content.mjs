@@ -12,7 +12,7 @@ export const SITE = {
 }
 
 export const NAV = [
-  ['/', 'Open the app'], ['/features/', 'Features'], ['/how-it-works/', 'How it works'], ['/privacy/', 'Privacy'], ['/about/', 'About'], ['/faq/', 'FAQ'],
+  ['/', 'Open the app'], ['/use-cases/', 'Use cases'], ['/demo/', 'Demo'], ['/features/', 'Features'], ['/how-it-works/', 'How it works'], ['/privacy/', 'Privacy'], ['/about/', 'About'], ['/faq/', 'FAQ'],
 ]
 
 const CTA = 'Start a Reading Room'
@@ -316,6 +316,109 @@ export const PAGES = [
 <p>ReadMesh does not have a public directory of rooms. Share your link with your own group, in your newsletter or on your community channel. For a regular meeting, see <a href="/discussion-rooms/">discussion rooms</a> and <a href="/book-clubs/">book clubs</a>.</p>`,
     related: ['document-review-tool', 'discussion-rooms', 'notes-sharing'],
   },
+
+  {
+    slug: 'use-cases', short: 'Use cases', group: 'site', title: 'ReadMesh Use Cases: Book Clubs, Research, Education, Open Source',
+    desc: 'See how book clubs, research groups, educators and open source communities use ReadMesh to read together in one shared session. Free, open source, browser-based, no accounts.',
+    h1: 'Built for the way you learn together', lead: 'Read the same page, together. Turn reading into a shared experience.', video: true,
+    body: `<h2>Choose how you read together</h2>
+<ul class="usecases">
+<li><a href="/use-cases/book-clubs/"><b>Book clubs</b><span>Read, reflect and discuss together.</span></a></li>
+<li><a href="/use-cases/research/"><b>Academic research</b><span>Explore papers and discuss findings.</span></a></li>
+<li><a href="/use-cases/education/"><b>Education and training</b><span>Guide shared reading sessions.</span></a></li>
+<li><a href="/use-cases/open-source/"><b>Open source communities</b><span>Explore technical knowledge together.</span></a></li>
+</ul>
+<h2>One shared session, many ways to use it</h2>
+<p>In every case the idea is the same: open a PDF, an EPUB or an audiobook, share a link, and everyone is on the same page. Highlight passages, leave remarks, reply in the margin and talk it through.</p>
+<ul><li>Free and open source (MIT).</li><li>Runs in the browser. Nothing to install.</li><li>No accounts. Files travel directly between browsers instead of being stored on a ReadMesh server.</li></ul>
+<h2>See it in action</h2>
+<p>The <a href="/demo/">demo video</a> shows a session from start to finish.</p>`,
+    related: ['demo', 'features', 'how-it-works'],
+  },
+  {
+    slug: 'use-cases/book-clubs', short: 'Book clubs', group: 'usecase', title: 'Virtual Book Club Reading Sessions: Read Together | ReadMesh',
+    desc: 'Bring your book club or reading community into one shared reading session. Highlight passages, exchange thoughts and discuss interpretations. Free, open source, no accounts.',
+    h1: 'Book clubs: read together and share perspectives', lead: 'Read together. Share perspectives. Make every page a conversation.', image: 'epub-room', video: true,
+    imageAlt: 'A book club reading an EPUB together with shared highlights and remarks',
+    body: `<h2>A shared reading session for your club</h2>
+<p>Bring book clubs, literary societies and reading communities together in one place. Everyone opens the same book at the same moment, so a discussion starts from the page and not from memory.</p>
+<h2>Explore the book together</h2>
+<p>Highlight a meaningful passage, add a remark and see how others read it. Replies sit next to the line they discuss, so different interpretations stay easy to follow.</p>
+<h2>Discuss while you read</h2>
+<p>Use the built-in call, or your own, and let the presenter move everyone to the page being talked about. Anyone can read ahead and rejoin with one tap.</p>
+<h2>Listen as well</h2>
+<p>Audiobook club? Play the same recording together, bookmark moments and leave remarks on the timeline. See <a href="/synchronized-listening/">synchronized listening</a>.</p>
+<h2>Easy for every member</h2>
+<p>Members open a link and type a name. There is nothing to install and no account to create. Free, open source and browser-based.</p>
+<p>More: <a href="/book-clubs/">online book club software</a>, <a href="/epub-reader/">EPUB reader</a> and <a href="/annotations/">shared annotations</a>.</p>`,
+    related: ['use-cases', 'epub-reader', 'discussion-rooms'],
+  },
+  {
+    slug: 'use-cases/research', short: 'Academic research', group: 'usecase', title: 'Journal Club and Research Paper Reading Group Tool | ReadMesh',
+    desc: 'Read research papers together in a shared session. Highlight findings, discuss methodology and revisit key passages with your journal club or academic reading group. Free, no accounts.',
+    h1: 'Academic research: question findings together', lead: 'Read together. Question findings. Explore research collaboratively.', image: 'pdf-room', video: true,
+    imageAlt: 'A research reading group discussing a paper with highlights and remarks',
+    body: `<h2>A shared session for research groups</h2>
+<p>Bring researchers, academic reading groups and journal clubs into one shared reading session. Open the paper as a PDF and everyone follows the same page.</p>
+<h2>Review the paper in place</h2>
+<p>Highlight key findings, challenge a claim where it is made and discuss methodology next to the paragraph it concerns. Remarks and replies stay attached to the passage.</p>
+<h2>Revisit what mattered</h2>
+<p>The review list gathers every highlight and remark in reading order, so the group can return to important passages in the next meeting. Write a short summary of a section and share it.</p>
+<h2>Unpublished work stays between you</h2>
+<p>The file goes from the host's browser to each reader's browser, and no ReadMesh server stores it. Invite links work once by default and expire. A protected room discourages copying but cannot prevent it, so keep that in mind for sensitive drafts. See <a href="/privacy/">privacy</a>.</p>
+<h2>Free and browser-based</h2>
+<p>No accounts and nothing to install. Open source under the MIT licence.</p>
+<p>More: <a href="/document-review-tool/">document review tool</a>, <a href="/document-review-community/">document review community</a> and <a href="/pdf-reader/">collaborative PDF reader</a>.</p>`,
+    related: ['use-cases', 'document-review-tool', 'pdf-reader'],
+  },
+  {
+    slug: 'use-cases/education', short: 'Education and training', group: 'usecase', title: 'Shared Reading for Education and Training | ReadMesh',
+    desc: 'Guide shared reading sessions for classes, training groups and study circles. Learners join with a link, no accounts. Teach from one page and review questions afterwards.',
+    h1: 'Education and training: guide shared reading sessions', lead: 'Teach from one page, answer questions in the margin and keep every learner with you.', image: 'phone-reader', video: true,
+    imageAlt: 'A learner following a shared text on a phone during a guided reading session',
+    body: `<h2>Lead the session from one page</h2>
+<p>As the presenter you move every learner to the page you are explaining. Learners can read ahead on their own and return with one tap.</p>
+<h2>Learners join in seconds</h2>
+<p>Learners open a link on a phone, tablet or laptop and type a name. There is nothing to install and no account to create.</p>
+<h2>Questions where they arise</h2>
+<p>A learner highlights the line they do not understand and asks right there. Replies stay with the passage, and the review list collects every question and note afterwards.</p>
+<h2>Text and audio</h2>
+<p>Use a PDF, an EPUB or an audiobook. Add an optional <a href="/ai-reading-assistant/">AI Assistant</a> to explain a hard passage; it is off by default.</p>
+<h2>Control who joins</h2>
+<p>Invite links work once by default and expire, and a host can allow a group for a set time or cancel open links. Check your own organisation's rules before using any tool with minors.</p>
+<p>More: <a href="/classroom-reading/">classroom reading</a>, <a href="/study-groups/">study groups</a> and <a href="/study-rooms/">study rooms</a>.</p>`,
+    related: ['use-cases', 'classroom-reading', 'study-rooms'],
+  },
+  {
+    slug: 'use-cases/open-source', short: 'Open source communities', group: 'usecase', title: 'Open Source Reading Groups and Developer Study Circles | ReadMesh',
+    desc: 'Bring developer communities and technical reading circles together to read documents, specs and papers. MIT-licensed, free, browser-based, no accounts.',
+    h1: 'Open source communities: explore technical knowledge together', lead: 'Open source. Shared knowledge. Collaborative learning.', image: 'pdf-room', video: true,
+    imageAlt: 'A developer reading circle working through a technical document together',
+    body: `<h2>Reading circles for technical communities</h2>
+<p>Bring developer communities, study groups and technical reading circles together through an open source collaborative reading experience.</p>
+<h2>Work through documents together</h2>
+<p>Open a specification, a paper, a handbook or documentation exported as PDF or EPUB. Highlight important concepts, exchange ideas and discuss each section while everyone is on the same page.</p>
+<h2>Share knowledge, keep the discussion</h2>
+<p>Remarks and replies stay with the passage and the review list keeps the thread, so newcomers can catch up on what the group already covered.</p>
+<h2>Open all the way down</h2>
+<p>ReadMesh is MIT-licensed and the code is public at <a href="${SITE.repo}" rel="noopener">${SITE.repo.replace('https://', '')}</a>. Read how it works, report issues and contribute. It is free to use, runs in the browser and needs no accounts.</p>
+<p>More: <a href="/how-it-works/">how it works</a>, <a href="/about/">about</a> and <a href="/features/">features</a>.</p>`,
+    related: ['use-cases', 'how-it-works', 'study-groups'],
+  },
+  {
+    slug: 'demo', short: 'Demo video', group: 'site', title: 'ReadMesh Demo Video: Read Together in a Browser',
+    desc: 'Watch ReadMesh in action: start a reading session, join from another device, follow the same page, highlight, discuss live and set up the optional assistant. Free and open source.',
+    h1: 'ReadMesh demo: read the same page, together', lead: 'A 73-second walkthrough of a shared reading session from start to finish.', video: true,
+    body: `<h2>What the video shows</h2>
+<ul><li>Starting a reading session from a PDF in the browser.</li><li>Joining the same session from a second device with an invite link, with the document sent directly between the browsers.</li><li>Both screens showing the same page while the presenter moves through the book.</li><li>Highlights and remarks appearing for everyone, and a live discussion.</li><li>The Settings panel where the optional assistant is set up.</li></ul>
+<h2>Try it yourself</h2>
+<p>Everything in the video works in a normal browser. <a href="/">Start a reading room</a>, choose a PDF, EPUB or audiobook and send the link to a friend. It is free, open source and needs no account.</p>
+<h2>Good to know</h2>
+<ul><li>The video was recorded on an earlier build, so some screens look slightly different from the current app.</li><li>The video has narration and music. A text description is above for anyone who cannot play it.</li></ul>
+<h2>Next</h2>
+<p>See the <a href="/use-cases/">use cases</a>, read <a href="/how-it-works/">how it works</a> or check the <a href="/privacy/">privacy page</a> for what is and is not seen.</p>`,
+    related: ['use-cases', 'features', 'how-it-works'],
+  },
   {
     slug: 'how-it-works', group: 'site', title: 'How ReadMesh Works: Peer-to-Peer Reading Rooms',
     desc: 'ReadMesh turns your browser into a private reading room. Open a PDF, EPUB or audiobook, share a link and read together over an encrypted peer-to-peer connection. No accounts, no analytics.',
@@ -342,6 +445,8 @@ export const PAGES = [
 <p>Reading together usually means making an account and handing your files and habits to a platform. ReadMesh is built on the opposite idea: your browser is the room, your file goes straight to the people you invite, and there is no ReadMesh server collecting anything.</p>
 <h2>What it is not</h2>
 <ul><li>Not a library. ReadMesh does not host books or audio. You bring the file.</li><li>Not a social network. There are no profiles, feeds or accounts.</li><li>Not anonymous. Connection helpers can see network details. The <a href="/privacy/">privacy page</a> explains.</li></ul>
+<h2>Our aim</h2>
+<p><b>Making collaborative reading more accessible through open source.</b> ReadMesh is a free, MIT-licensed project that brings people together to read, learn and exchange knowledge. Participants can share reading sessions, highlight passages and discuss documents without creating accounts. Files travel directly between browsers rather than being stored on a ReadMesh server.</p>
 <h2>Open source and free</h2>
 <p>ReadMesh is free to use and its code is public at <a href="${SITE.repo}" rel="noopener">${SITE.repo.replace('https://', '')}</a>. It is hosted on GitHub Pages.</p>
 <h2>Learn more</h2>
@@ -407,3 +512,9 @@ export const PAGES = [
     ],
   },
 ]
+
+export const VIDEO = {
+  file: '/video/readmesh-demo.mp4', poster: '/video/readmesh-demo.jpg', duration: 73, iso: 'PT1M13S', uploadDate: '2026-12-20',
+  name: 'ReadMesh demo: read the same page, together',
+  description: 'A walkthrough of ReadMesh: start a shared reading session, join from another device, follow the same page, highlight and discuss live. Free, open source and browser-based.',
+}

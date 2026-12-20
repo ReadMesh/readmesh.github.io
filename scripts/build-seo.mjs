@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SITE, NAV, PAGES } from './seo-content.mjs'
+import { SITE, NAV, PAGES, VIDEO } from './seo-content.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pub = join(root, 'public')
@@ -27,11 +27,12 @@ function jpegSize(file) {
 }
 
 const byslug = Object.fromEntries(PAGES.map((p) => [p.slug, p]))
-const label = (slug) => guides.find((g) => g.slug === slug)?.name ?? byslug[slug]?.h1 ?? slug
+const label = (slug) => guides.find((g) => g.slug === slug)?.name ?? byslug[slug]?.short ?? byslug[slug]?.h1 ?? slug
 const url = (slug) => `${SITE.url}/${slug}/`
 
 const footer = () => `<footer class="site">
 <div class="cols">
+<div><h2>Use cases</h2><ul>${PAGES.filter((p) => p.group === 'usecase').map((p) => `<li><a href="/${p.slug}/">${esc(p.short)}</a></li>`).join('')}<li><a href="/demo/">Demo video</a></li></ul></div>
 <div><h2>Guides</h2><ul>${guides.map((g) => `<li><a href="/${g.slug}/">${esc(g.name)}</a></li>`).join('')}</ul></div>
 <div><h2>ReadMesh</h2><ul>${PAGES.filter((p) => p.group === 'site').map((p) => `<li><a href="/${p.slug}/">${esc(p.h1.replace(/^About ReadMesh$/, 'About').replace(/^Contact ReadMesh$/, 'Contact'))}</a></li>`).join('')}<li><a href="/">Open the app</a></li><li><a href="${SITE.repo}" rel="noopener">Source code</a></li></ul></div>
 </div>
@@ -40,10 +41,12 @@ const footer = () => `<footer class="site">
 
 function page(p) {
   const u = url(p.slug)
-  const crumbs = [['ReadMesh', SITE.url + '/'], [p.group === 'guide' ? 'Guides' : null, null], [p.h1, u]].filter((c) => c[0] && !(c[0] === 'Guides'))
+  const crumbs = [['ReadMesh', SITE.url + '/'], ...(p.group === 'usecase' ? [['Use cases', SITE.url + '/use-cases/']] : []), [p.h1, u]]
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     { '@context': 'https://schema.org', '@type': 'WebPage', name: p.title, url: u, description: p.desc, isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' } }]
   if (p.faq) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
+  const vid = `<figure class="demo"><video controls preload="none" playsinline width="1280" height="720" poster="${VIDEO.poster}" aria-label="${esc(VIDEO.name)}"><source src="${VIDEO.file}" type="video/mp4" />Your browser cannot play this video. <a href="${VIDEO.file}">Download the ${esc(VIDEO.name)} (MP4, ${VIDEO.duration} seconds)</a>.</video><figcaption>${esc(VIDEO.name)} (${VIDEO.duration} seconds)</figcaption></figure>`
+  if (p.video) ld.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: VIDEO.name, description: VIDEO.description, thumbnailUrl: SITE.url + VIDEO.poster, uploadDate: VIDEO.uploadDate, duration: VIDEO.iso, contentUrl: SITE.url + VIDEO.file, inLanguage: 'en', isAccessibleForFree: true })
   let figure = ''
   if (p.image) {
     const f = join(pub, 'img', p.image + '.jpg')
@@ -81,11 +84,12 @@ ${ld.map((x) => `<script type="application/ld+json">${json(x)}</script>`).join('
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><a class="brand" href="/">${SITE.name}</a><nav aria-label="Main">${nav}</nav></header>
 <main id="main">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">ReadMesh</a></li><li aria-current="page">${esc(p.h1)}</li></ol></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">ReadMesh</a></li>${p.group === 'usecase' ? '<li><a href="/use-cases/">Use cases</a></li>' : ''}<li aria-current="page">${esc(p.h1)}</li></ol></nav>
 <h1>${esc(p.h1)}</h1>
 <p class="lead">${esc(p.lead)}</p>
+${p.video && p.slug === 'demo' ? vid : ''}
 ${figure}
-${body}
+${body}${p.video && p.slug !== 'demo' ? '<h2>Watch the demo</h2>' + vid : ''}
 ${related}
 <p class="cta"><a class="btn" href="/">Start a Reading Room</a> <a class="btn ghost" href="/features/">See all features</a></p>
 </main>
@@ -119,14 +123,15 @@ ul.soon{padding-left:1.2em}ul.soon li{color:#4a3f6b}
 .cta{margin-top:2.2em;display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-block;background:#9b2c55;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font:600 16px system-ui,sans-serif}.btn:hover{background:#7d2244}.btn.ghost{background:transparent;color:#9b2c55;border:1px solid #9b2c55}
 footer.site{border-top:1px solid #e3deee;padding:26px 24px;color:#6b6283;font:14.5px system-ui,sans-serif;background:#fff}footer.site .cols{max-width:46rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 56px}footer.site h2{font-size:14px;margin:0 0 6px;color:#241b3d}footer.site ul{list-style:none;margin:0;padding:0}footer.site li{margin:2px 0}footer.site a{color:#4a3f6b;display:inline-block;padding:3px 0}.fine{max-width:46rem;margin:18px auto 0;font-size:13px}
 code{font:.9em ui-monospace,monospace;background:#efeaf7;padding:1px 5px;border-radius:4px}
+figure.demo{margin:1.4rem 0}figure.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#241b3d;border-radius:12px}ul.usecases{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}ul.usecases a{display:block;height:100%;padding:14px 16px;border:1px solid #d9d3e8;border-radius:12px;background:#fff;text-decoration:none;color:inherit}ul.usecases a:hover{border-color:#9b2c55}ul.usecases b{display:block;color:#241b3d;margin-bottom:3px}
 #rm-consent{position:fixed;left:12px;right:12px;bottom:12px;max-width:38rem;margin:0 auto;z-index:50;background:#fff;color:#241b3d;border:1px solid #cfc7e2;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px rgba(36,27,61,.18);font:14.5px/1.5 system-ui,sans-serif}#rm-consent p{margin:0 0 12px}#rm-consent div{display:flex;gap:10px;justify-content:flex-end}#rm-consent button{font:600 14.5px system-ui,sans-serif;padding:9px 18px;min-height:40px;border-radius:8px;border:1px solid #9b2c55;background:#fff;color:#9b2c55;cursor:pointer}#rm-consent button[data-v=granted]{background:#9b2c55;color:#fff}#rm-consent button:focus-visible{outline:3px solid #241b3d;outline-offset:2px}
 @media (prefers-color-scheme:dark){#rm-consent{background:#1e1829;color:#ece8f5;border-color:#2e2740}#rm-consent button{background:#1e1829;color:#f0b7cb;border-color:#f0b7cb}#rm-consent button[data-v=granted]{background:#f0b7cb;color:#17121f}}
 @media (prefers-color-scheme:dark){body{background:#17121f;color:#ece8f5}header.site,footer.site{background:#1e1829;border-color:#2e2740}.brand,footer.site h2{color:#ece8f5}header.site nav a,footer.site a{color:#bdb3d6}.lead,ul.soon li{color:#bdb3d6}a{color:#f08bb0}figure img{border-color:#2e2740;box-shadow:none}.related{border-color:#2e2740}code{background:#2a2238}.btn{background:#c24274}.btn.ghost{background:transparent;color:#f08bb0;border-color:#f08bb0}.crumbs ol,.crumbs a,figcaption,.fine{color:#9d93b8}}
 `)
 
 // 3. sitemap + robots
-const urls = [['/', '1.0'], ...PAGES.map((p) => [`/${p.slug}/`, p.group === 'guide' ? '0.8' : '0.7'])]
-writeFileSync(join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, pr]) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`)
+const urls = [['/', '1.0'], ...PAGES.map((p) => [`/${p.slug}/`, p.group === 'guide' || p.group === 'usecase' || p.slug === 'use-cases' || p.slug === 'demo' ? '0.8' : '0.7'])]
+writeFileSync(join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls.map(([u, pr]) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority>${u === '/demo/' ? `<video:video><video:thumbnail_loc>${SITE.url}${VIDEO.poster}</video:thumbnail_loc><video:title>${esc(VIDEO.name)}</video:title><video:description>${esc(VIDEO.description)}</video:description><video:content_loc>${SITE.url}${VIDEO.file}</video:content_loc><video:duration>${VIDEO.duration}</video:duration><video:publication_date>${VIDEO.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>` : ''}</url>`).join('\n')}\n</urlset>\n`)
 writeFileSync(join(pub, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`)
 
 // 4. llms.txt
@@ -140,6 +145,10 @@ Important limits: the host's browser is the room, so the host must keep the tab 
 
 - [Open the app](${SITE.url}/): start a Reading Room or join one with an invite link.
 ${PAGES.filter((p) => p.group === 'site').map((p) => `- [${p.h1}](${url(p.slug)}): ${p.lead}`).join('\n')}
+
+## Use cases
+
+${PAGES.filter((p) => p.group === 'usecase').map((p) => `- [${p.short}](${url(p.slug)}): ${p.lead}`).join('\n')}
 
 ## Guides
 
@@ -156,12 +165,15 @@ const home = `<!--seo:static-->
       <header class="home-bar"><span class="brand"><b>${SITE.name}</b></span></header>
       <section class="hero"><div class="hero-copy">
         <h1>ReadMesh: Be on the Same Page</h1>
-        <p class="lead">${SITE.tagline} Open a PDF, EPUB or audiobook, share a link, and read or listen at the same moment. Mark what matters and reply in the margin. Nothing is uploaded to a server: the file goes straight from your browser to theirs.</p>
+        <p class="lead">Read the same page, together. Turn reading into a shared experience. ${SITE.tagline} Open a PDF, EPUB or audiobook, share a link, and read or listen at the same moment. Mark what matters and reply in the margin. Nothing is uploaded to a server: the file goes straight from your browser to theirs.</p>
         <p><a href="#explore">Explore ReadMesh</a></p>
       </div></section>
       <section class="explore" id="explore" aria-labelledby="ways">
         <h2 id="ways">Read, Listen and Learn Together</h2>
         <ul class="ways">${guides.map((g) => `<li><a href="/${g.slug}/"><b>${esc(g.name)}</b><span>${esc(g.blurb)}</span></a></li>`).join('')}</ul>
+        <h2>Built for the way you learn together</h2>
+        <ul class="ways">${PAGES.filter((p) => p.group === 'usecase').map((p) => `<li><a href="/${p.slug}/"><b>${esc(p.short)}</b><span>${esc(p.lead)}</span></a></li>`).join('')}</ul>
+        <p><a href="/demo/">Watch the demo video</a> or see all <a href="/use-cases/">use cases</a>.</p>
         <h2>Private by design</h2>
         <p class="explain">${SITE.name} has no accounts and no analytics, and no ${SITE.name} server stores your files, notes or reading. Your browser is the room: the document travels directly to your readers over an encrypted peer-to-peer connection. Connection helpers can see network details such as IP addresses, never your documents. <a href="/privacy/">Read exactly what is and is not private</a>.</p>
       </section>

@@ -89,6 +89,8 @@ code { background: var(--line-2); padding: 1px 6px; border-radius: var(--r-sm); 
 
 /* ───────── Home ───────── */
 .home { max-width: 1080px; margin: 0 auto; padding: 18px 24px 64px; }
+.bar-links { display: flex; gap: 18px; margin-left: auto; margin-right: 14px; font-size: 15px; } .bar-links a { color: var(--ink-2); text-decoration: none; font-weight: 550; } .bar-links a:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 520px) { .bar-links { gap: 12px; margin-right: 6px; font-size: 14px; } }
 .home-bar { display: flex; justify-content: space-between; align-items: center; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 650 19px/1 var(--serif); letter-spacing: -.01em; color: var(--ink); }
 .brand svg { color: var(--ink); }
@@ -366,6 +368,7 @@ blockquote.sel { display: block; padding: 8px 12px; border-left: 3px solid var(-
 .explore { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .explore h2 { font: 600 24px var(--serif); margin: 0 0 14px; }
 .explore h2:not(:first-child) { margin-top: 36px; }
+figure.demo { margin: 22px 0 8px; } figure.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #241b3d; border-radius: var(--r); } figure.demo a { color: var(--accent); } figure.demo figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
 .ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
 .ways a { display: block; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); color: var(--ink); text-decoration: none; }
 .ways a:hover { border-color: var(--accent); }
