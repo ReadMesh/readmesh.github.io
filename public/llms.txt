@@ -8,11 +8,20 @@ Important limits: the host's browser is the room, so the host must keep the tab 
 
 - [Open the app](https://readmesh.github.io/): start a Reading Room or join one with an invite link.
 - [ReadMesh features](https://readmesh.github.io/features/): What you can use today, and what is still on the way.
+- [Built for the way you learn together](https://readmesh.github.io/use-cases/): Read the same page, together. Turn reading into a shared experience.
+- [ReadMesh demo: read the same page, together](https://readmesh.github.io/demo/): A 73-second walkthrough of a shared reading session from start to finish.
 - [How ReadMesh works](https://readmesh.github.io/how-it-works/): A reading room that lives in your browser, with no server in the middle.
 - [About ReadMesh](https://readmesh.github.io/about/): Read together. Listen together. Learn together.
 - [Contact ReadMesh](https://readmesh.github.io/contact/): Questions, bugs and ideas are all welcome.
 - [Privacy: what ReadMesh does and does not see](https://readmesh.github.io/privacy/): Plain facts, including the limits.
 - [Frequently asked questions](https://readmesh.github.io/faq/): Short answers about reading and listening together with ReadMesh.
+
+## Use cases
+
+- [Book clubs](https://readmesh.github.io/use-cases/book-clubs/): Read together. Share perspectives. Make every page a conversation.
+- [Academic research](https://readmesh.github.io/use-cases/research/): Read together. Question findings. Explore research collaboratively.
+- [Education and training](https://readmesh.github.io/use-cases/education/): Teach from one page, answer questions in the margin and keep every learner with you.
+- [Open source communities](https://readmesh.github.io/use-cases/open-source/): Open source. Shared knowledge. Collaborative learning.
 
 ## Guides
 

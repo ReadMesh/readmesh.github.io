@@ -7,6 +7,13 @@ import { THEME_ICON, THEME_LABEL, useTheme } from '../theme'
 import HeroSheet from './HeroSheet'
 import Icon from './Icon'
 
+const USE_CASES = [
+  { href: '/use-cases/book-clubs/', name: 'Book clubs', blurb: 'Read, reflect and discuss together.' },
+  { href: '/use-cases/research/', name: 'Academic research', blurb: 'Explore papers and discuss findings.' },
+  { href: '/use-cases/education/', name: 'Education and training', blurb: 'Guide shared reading sessions.' },
+  { href: '/use-cases/open-source/', name: 'Open source communities', blurb: 'Explore technical knowledge together.' },
+]
+
 export default function Home({ onEnter, onSettings, invite = '' }: { onEnter: (code: string) => void; onSettings: () => void; invite?: string }) {
   const [name, setN] = useState(getName())
   const [link, setLink] = useState(invite)
@@ -31,6 +38,7 @@ export default function Home({ onEnter, onSettings, invite = '' }: { onEnter: (c
     <main className="home">
       <header className="home-bar">
         <span className="brand"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor" /><path d="M14 14h20a4 4 0 014 4v32l-14-6-14 6V18a4 4 0 014-4z" fill="#E26B9C" /><path d="M30 14h20a4 4 0 014 4v32l-14-6-6 2.6V18a4 4 0 00-4-4z" fill="#2F6FDE" fillOpacity=".92" /></svg>ReadMesh</span>
+        <nav className="bar-links" aria-label="Site"><a href="/use-cases/">Use cases</a><a href="/about/">About</a><a href="https://github.com/ReadMesh/readmesh.github.io" rel="noopener">GitHub</a></nav>
         <span className="bar-actions">
           <button className="icon-btn" onClick={cycle} aria-label={`Theme: ${THEME_LABEL[pref]}. Click to change`} title={`Theme: ${THEME_LABEL[pref]}`}><Icon name={THEME_ICON[pref]} /></button>
           <button className="icon-btn" onClick={onSettings} aria-label="Settings" title="Settings"><Icon name="settings" /></button>
@@ -48,9 +56,9 @@ export default function Home({ onEnter, onSettings, invite = '' }: { onEnter: (c
             </div>
           )}
           <h1>ReadMesh: Be on the Same Page</h1>
-          <p className="lead">Read together. Listen together. Learn together. Open a PDF, EPUB or audiobook, share a link, and read or listen at the same moment. Mark what matters and reply in the margin. Nothing is uploaded to a server: the file goes straight from your browser to theirs.</p>
+          <p className="lead">Read the same page, together. Turn reading into a shared experience. Read together. Listen together. Learn together. Open a PDF, EPUB or audiobook, share a link, and read or listen at the same moment. Mark what matters and reply in the margin. Nothing is uploaded to a server: the file goes straight from your browser to theirs.</p>
           <p className="cta-row">
-            <button className="primary" onClick={() => document.getElementById('start')?.scrollIntoView({ behavior: 'smooth' })}>Start a Reading Room</button>
+            <button className="primary" onClick={() => document.getElementById('start')?.scrollIntoView({ behavior: 'smooth' })}>Start reading together</button>
             <button onClick={() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })}>Explore ReadMesh</button>
           </p>
           {!invite && <label className="field">Your name
@@ -113,6 +121,19 @@ export default function Home({ onEnter, onSettings, invite = '' }: { onEnter: (c
             <li key={g.slug}><a href={`/${g.slug}/`}><b>{g.name}</b><span>{g.blurb}</span></a></li>
           ))}
         </ul>
+        <h2>Built for the way you learn together</h2>
+        <ul className="ways">
+          {USE_CASES.map((u) => (
+            <li key={u.href}><a href={u.href}><b>{u.name}</b><span>{u.blurb}</span></a></li>
+          ))}
+        </ul>
+        <figure className="demo">
+          <video controls preload="none" playsInline width={1280} height={720} poster="/video/readmesh-demo.jpg" aria-label="ReadMesh demo: read the same page, together">
+            <source src="/video/readmesh-demo.mp4" type="video/mp4" />
+            Your browser cannot play this video. <a href="/video/readmesh-demo.mp4">Download the demo (MP4)</a>.
+          </video>
+          <figcaption>Demo: a shared reading session from start to finish (73 seconds). <a href="/demo/">Read what it shows</a>.</figcaption>
+        </figure>
         <h2>Private by design</h2>
         <p className="explain">ReadMesh has no accounts and no analytics, and no ReadMesh server stores your files, notes or reading. Your browser is the room: the document travels directly to your readers over an encrypted peer-to-peer connection. Connection helpers can see network details such as IP addresses, never your documents. <a href="/privacy/">Read exactly what is and is not private</a>.</p>
       </section>
