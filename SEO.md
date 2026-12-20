@@ -7,7 +7,7 @@ The app is a single-page React app, so everything search engines need is generat
 - `src/guides.json` lists the nine landing pages; the homepage links to them.
 - `npm run seo` (runs automatically before `npm run build`) generates `public/<page>/index.html`, `pages.css`, `sitemap.xml`, `robots.txt`, `llms.txt` and the static homepage block inside `index.html`.
 - `npm run check` (after a build) verifies: raw-HTML homepage content, one H1 per page, unique titles and descriptions, canonicals, Open Graph tags, valid JSON-LD, image alt text, sitemap and robots, and no broken internal links. CI runs it before every deploy.
-- `.lighthouserc.json` + `.github/workflows/lighthouse.yml` run Lighthouse CI against the deployed site after each deploy (SEO must be 100, performance 0.9+).
+- `.lighthouserc.json` + `.github/workflows/lighthouse.yml` run Lighthouse CI against the deployed site (SEO must be 100, performance 0.9+). It runs **manually only** (Actions tab, Run workflow); the automatic run after each deploy is commented out in the workflow.
 - Reading rooms live at `/#/s/...` (a fragment crawlers never request) and the app sets `noindex, nofollow` while a room is open.
 
 ## Add or change a page
