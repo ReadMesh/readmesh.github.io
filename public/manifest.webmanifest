@@ -1,0 +1,19 @@
+{
+  "name": "ReadMesh Collaborator",
+  "short_name": "ReadMesh",
+  "description": "Read together. Listen together. Learn together. Private, browser-based shared reading rooms for PDFs, EPUBs and audiobooks.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "categories": ["education", "books", "productivity"],
+  "theme_color": "#241B3D",
+  "background_color": "#241B3D",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

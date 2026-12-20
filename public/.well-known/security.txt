@@ -1,0 +1,6 @@
+Contact: https://github.com/ReadMesh/readmesh.github.io/security/advisories/new
+Contact: https://github.com/ReadMesh/readmesh.github.io/issues
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://readmesh.github.io/.well-known/security.txt
+Policy: https://github.com/ReadMesh/readmesh.github.io

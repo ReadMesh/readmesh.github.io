@@ -4,6 +4,7 @@
 // Run with `npm run seo` (it also runs automatically before `npm run build`).
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs'
 import { join, dirname } from 'node:path'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { SITE, NAV, PAGES, VIDEO } from './seo-content.mjs'
 
@@ -11,6 +12,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pub = join(root, 'public')
 const guides = JSON.parse(readFileSync(join(root, 'src/guides.json'), 'utf8'))
 const today = new Date().toISOString().slice(0, 10)
+// Per-page lastmod: a page's date only moves when its generated content changes (scripts/lastmod.json, commit it).
+const lmFile = join(root, 'scripts', 'lastmod.json')
+const lastmod = existsSync(lmFile) ? JSON.parse(readFileSync(lmFile, 'utf8')) : {}
+const seen = new Set()
+const stamp = (key, content) => {
+  const h = createHash('sha1').update(content).digest('hex').slice(0, 12)
+  if (lastmod[key]?.h !== h) lastmod[key] = { h, d: today }
+  seen.add(key)
+  return lastmod[key].d
+}
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c')
 
@@ -26,6 +37,9 @@ function jpegSize(file) {
   throw new Error('bad jpeg ' + file)
 }
 
+const ORG_ID = SITE.url + '/#organization'
+const OG = { url: SITE.url + '/og-image.png', w: 1200, h: 630, alt: 'ReadMesh: be on the same page.' }
+const WEBPAGE_TYPE = { about: 'AboutPage', contact: 'ContactPage', 'use-cases': 'CollectionPage', features: 'CollectionPage' }
 const byslug = Object.fromEntries(PAGES.map((p) => [p.slug, p]))
 const label = (slug) => guides.find((g) => g.slug === slug)?.name ?? byslug[slug]?.short ?? byslug[slug]?.h1 ?? slug
 const url = (slug) => `${SITE.url}/${slug}/`
@@ -39,11 +53,11 @@ const footer = () => `<footer class="site">
 <p class="fine">${esc(SITE.name)}: ${esc(SITE.category.toLowerCase())}. ${esc(SITE.tagline)} No accounts. No tracking in the app. These information pages use Google Analytics only if you accept (<a href="/privacy/#analytics" data-analytics-choice>change your choice</a>).</p>
 </footer>`
 
-function page(p) {
+function page(p, modified) {
   const u = url(p.slug)
   const crumbs = [['ReadMesh', SITE.url + '/'], ...(p.group === 'usecase' ? [['Use cases', SITE.url + '/use-cases/']] : []), [p.h1, u]]
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
-    { '@context': 'https://schema.org', '@type': 'WebPage', name: p.title, url: u, description: p.desc, isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' } }]
+    { '@context': 'https://schema.org', '@type': WEBPAGE_TYPE[p.slug] ?? 'WebPage', name: p.title, url: u, description: p.desc, inLanguage: 'en', dateModified: modified || undefined, primaryImageOfPage: { '@type': 'ImageObject', url: p.image ? `${SITE.url}/img/${p.image}.jpg` : OG.url }, isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' }, publisher: { '@id': ORG_ID } }]
   if (p.faq) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
   const vid = `<figure class="demo"><video controls preload="none" playsinline width="1280" height="720" poster="${VIDEO.poster}" aria-label="${esc(VIDEO.name)}"><source src="${VIDEO.file}" type="video/mp4" />Your browser cannot play this video. <a href="${VIDEO.file}">Download the ${esc(VIDEO.name)} (MP4, ${VIDEO.duration} seconds)</a>.</video><figcaption>${esc(VIDEO.name)} (${VIDEO.duration} seconds)</figcaption></figure>`
   if (p.video) ld.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: VIDEO.name, description: VIDEO.description, thumbnailUrl: SITE.url + VIDEO.poster, uploadDate: VIDEO.uploadDate, duration: VIDEO.iso, contentUrl: SITE.url + VIDEO.file, inLanguage: 'en', isAccessibleForFree: true })
@@ -66,18 +80,27 @@ function page(p) {
 <link rel="canonical" href="${u}" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#241B3D" />
+<meta name="author" content="${SITE.name}" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
 <link rel="stylesheet" href="/pages.css" />
 <meta property="og:type" content="article" />
+<meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="${SITE.name}" />
+<meta property="article:modified_time" content="${modified}" />
 <meta property="og:title" content="${esc(p.title)}" />
 <meta property="og:description" content="${esc(p.desc)}" />
 <meta property="og:url" content="${u}" />
-<meta property="og:image" content="${SITE.url}/og-image.png" />
+<meta property="og:image" content="${OG.url}" />
+<meta property="og:image:width" content="${OG.w}" />
+<meta property="og:image:height" content="${OG.h}" />
+<meta property="og:image:alt" content="${esc(OG.alt)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${esc(p.title)}" />
 <meta name="twitter:description" content="${esc(p.desc)}" />
-<meta name="twitter:image" content="${SITE.url}/og-image.png" />
+<meta name="twitter:image" content="${OG.url}" />
+<meta name="twitter:image:alt" content="${esc(OG.alt)}" />
 ${ld.map((x) => `<script type="application/ld+json">${json(x)}</script>`).join('\n')}
 </head>
 <body>
@@ -100,11 +123,38 @@ ${footer()}
 `
 }
 
+function notFound() {
+  const links = ['/features/', '/use-cases/', '/demo/', '/how-it-works/', '/faq/', '/privacy/']
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Page not found | ${SITE.name}</title>
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#241B3D" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/pages.css" />
+</head>
+<body>
+<header class="site"><a class="brand" href="/">${SITE.name}</a></header>
+<main id="main">
+<h1>This page does not exist</h1>
+<p class="lead">The link may be old or mistyped. If someone sent you an invite link, ask them to send it again.</p>
+<ul>${links.map((l) => `<li><a href="${l}">${esc(label(l.replace(/^\/|\/$/g, '')))}</a></li>`).join('')}</ul>
+<p class="cta"><a class="btn" href="/">Start a Reading Room</a></p>
+</main>
+</body>
+</html>
+`
+}
+
 // 1. pages (remove stale generated folders first)
 const keep = new Set(PAGES.map((p) => p.slug))
 const generated = join(root, 'scripts', '.generated.json')
 if (existsSync(generated)) for (const s of JSON.parse(readFileSync(generated, 'utf8'))) if (!keep.has(s)) rmSync(join(pub, s), { recursive: true, force: true })
-for (const p of PAGES) { mkdirSync(join(pub, p.slug), { recursive: true }); writeFileSync(join(pub, p.slug, 'index.html'), page(p)) }
+const modified = {}
+for (const p of PAGES) { modified[p.slug] = stamp(p.slug, page(p, '')); mkdirSync(join(pub, p.slug), { recursive: true }); writeFileSync(join(pub, p.slug, 'index.html'), page(p, modified[p.slug])) }
 writeFileSync(generated, JSON.stringify([...keep]))
 
 // 2. css
@@ -129,10 +179,6 @@ figure.demo{margin:1.4rem 0}figure.demo video{display:block;width:100%;height:au
 @media (prefers-color-scheme:dark){body{background:#17121f;color:#ece8f5}header.site,footer.site{background:#1e1829;border-color:#2e2740}.brand,footer.site h2{color:#ece8f5}header.site nav a,footer.site a{color:#bdb3d6}.lead,ul.soon li{color:#bdb3d6}a{color:#f08bb0}figure img{border-color:#2e2740;box-shadow:none}.related{border-color:#2e2740}code{background:#2a2238}.btn{background:#c24274}.btn.ghost{background:transparent;color:#f08bb0;border-color:#f08bb0}.crumbs ol,.crumbs a,figcaption,.fine{color:#9d93b8}}
 `)
 
-// 3. sitemap + robots
-const urls = [['/', '1.0'], ...PAGES.map((p) => [`/${p.slug}/`, p.group === 'guide' || p.group === 'usecase' || p.slug === 'use-cases' || p.slug === 'demo' ? '0.8' : '0.7'])]
-writeFileSync(join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls.map(([u, pr]) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority>${u === '/demo/' ? `<video:video><video:thumbnail_loc>${SITE.url}${VIDEO.poster}</video:thumbnail_loc><video:title>${esc(VIDEO.name)}</video:title><video:description>${esc(VIDEO.description)}</video:description><video:content_loc>${SITE.url}${VIDEO.file}</video:content_loc><video:duration>${VIDEO.duration}</video:duration><video:publication_date>${VIDEO.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>` : ''}</url>`).join('\n')}\n</urlset>\n`)
-writeFileSync(join(pub, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`)
 
 // 4. llms.txt
 writeFileSync(join(pub, 'llms.txt'), `# ${SITE.name}
@@ -175,14 +221,29 @@ const home = `<!--seo:static-->
         <ul class="ways">${PAGES.filter((p) => p.group === 'usecase').map((p) => `<li><a href="/${p.slug}/"><b>${esc(p.short)}</b><span>${esc(p.lead)}</span></a></li>`).join('')}</ul>
         <p><a href="/demo/">Watch the demo video</a> or see all <a href="/use-cases/">use cases</a>.</p>
         <h2>Private by design</h2>
-        <p class="explain">${SITE.name} has no accounts and no analytics, and no ${SITE.name} server stores your files, notes or reading. Your browser is the room: the document travels directly to your readers over an encrypted peer-to-peer connection. Connection helpers can see network details such as IP addresses, never your documents. <a href="/privacy/">Read exactly what is and is not private</a>.</p>
+        <p class="explain">${SITE.name} has no accounts and no analytics inside the app, and no ${SITE.name} server stores your files, notes or reading. Your browser is the room: the document travels directly to your readers over an encrypted peer-to-peer connection. Connection helpers can see network details such as IP addresses, never your documents. <a href="/privacy/">Read exactly what is and is not private</a>.</p>
       </section>
       <footer class="home-foot"><nav aria-label="Learn more"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="${SITE.repo}" rel="noopener">Source code</a></nav></footer>
     </main>
     <!--/seo:static-->`
+const homeDate = stamp('/', home)
 const idx = join(root, 'index.html')
 let html = readFileSync(idx, 'utf8')
 if (/<!--seo:static-->[\s\S]*?<!--\/seo:static-->/.test(html)) html = html.replace(/<!--seo:static-->[\s\S]*?<!--\/seo:static-->/, () => home)
 else html = html.replace('<div id="root"></div>', () => `<div id="root">\n    ${home}\n    </div>`)
 writeFileSync(idx, html)
+
+// 6. sitemap + robots (last, so each URL's lastmod reflects its generated content)
+const urls = [['/', '1.0', homeDate], ...PAGES.map((p) => [`/${p.slug}/`, p.group === 'guide' || p.group === 'usecase' || p.slug === 'use-cases' || p.slug === 'demo' ? '0.8' : '0.7', modified[p.slug]])]
+const imgs = (u, slug) => { const p = byslug[slug]; const list = []; if (u === '/') list.push([OG.url, OG.alt]); if (p?.image) list.push([`${SITE.url}/img/${p.image}.jpg`, p.imageAlt]); return list.map(([l, t]) => `<image:image><image:loc>${l}</image:loc><image:title>${esc(t)}</image:title></image:image>`).join('') }
+const vids = (u) => u === '/demo/' ? `<video:video><video:thumbnail_loc>${SITE.url}${VIDEO.poster}</video:thumbnail_loc><video:title>${esc(VIDEO.name)}</video:title><video:description>${esc(VIDEO.description)}</video:description><video:content_loc>${SITE.url}${VIDEO.file}</video:content_loc><video:duration>${VIDEO.duration}</video:duration><video:publication_date>${VIDEO.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>` : ''
+writeFileSync(join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls.map(([u, pr, d]) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${d}</lastmod><priority>${pr}</priority>${imgs(u, u.replace(/^\/|\/$/g, ''))}${vids(u)}</url>`).join('\n')}\n</urlset>\n`)
+writeFileSync(join(pub, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`)
+
+// 7. 404 page (GitHub Pages serves /404.html for unknown URLs; it must not be indexed)
+writeFileSync(join(pub, '404.html'), notFound())
+
+// 8. remember lastmod dates (drop pages that no longer exist)
+for (const k of Object.keys(lastmod)) if (!seen.has(k)) delete lastmod[k]
+writeFileSync(lmFile, JSON.stringify(lastmod, null, 1) + '\n')
 console.log(`seo: ${PAGES.length} pages, sitemap with ${urls.length} URLs, robots.txt, llms.txt, static homepage`)

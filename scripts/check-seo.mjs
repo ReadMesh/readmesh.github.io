@@ -10,7 +10,7 @@ const errors = []
 const fail = (m) => errors.push(m)
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p] })
 const files = walk(root)
-const htmls = files.filter((f) => f.endsWith('.html') && !/google[0-9a-f]+\.html$/.test(f))
+const htmls = files.filter((f) => f.endsWith('.html') && !/google[0-9a-f]+\.html$/.test(f) && !f.endsWith('404.html'))
 const route = (f) => '/' + relative(root, f).replace(/index\.html$/, '').replace(/\\/g, '/')
 const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1]
 
@@ -60,8 +60,23 @@ const sm = readFileSync(join(root, 'sitemap.xml'), 'utf8')
 if (!/^<\?xml/.test(sm) || (sm.match(/<urlset/g) ?? []).length !== 1 || (sm.match(/<url>/g) ?? []).length !== (sm.match(/<\/url>/g) ?? []).length) fail('sitemap.xml: not well-formed')
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 for (const l of locs) if (!l.startsWith(SITE) || !exists(l.slice(SITE.length) || '/')) fail(`sitemap.xml: ${l} does not exist in the build`)
+for (const m of sm.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]*)<\/lastmod>/g)) if (!/^\d{4}-\d{2}-\d{2}$/.test(m[2]) || Number.isNaN(Date.parse(m[2]))) fail(`sitemap.xml: ${m[1]} has an invalid lastmod "${m[2]}"`)
+if ((sm.match(/<url>/g) ?? []).length !== (sm.match(/<lastmod>/g) ?? []).length) fail('sitemap.xml: every <url> needs a <lastmod>')
+for (const m of sm.matchAll(/<(?:image:loc|video:thumbnail_loc|video:content_loc)>([^<]+)</g)) if (!m[1].startsWith(SITE) || !exists(m[1].slice(SITE.length))) fail(`sitemap.xml: media ${m[1]} does not exist in the build`)
+if (new Set(locs).size !== locs.length) fail('sitemap.xml: duplicate URLs')
 for (const f of htmls) if (!locs.includes(SITE + route(f))) fail(`sitemap.xml: missing ${route(f)}`)
 if (!existsSync(join(root, 'llms.txt'))) fail('llms.txt missing')
+
+// 404 page, web manifest, security.txt, icons
+const nf = join(root, '404.html')
+if (!existsSync(nf)) fail('404.html missing'); else if (!/<meta name="robots" content="noindex/.test(readFileSync(nf, 'utf8'))) fail('404.html must be noindex')
+try {
+  const mf = JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8'))
+  for (const k of ['name', 'short_name', 'start_url', 'icons', 'theme_color']) if (!mf[k]) fail(`manifest.webmanifest: missing ${k}`)
+  for (const i of mf.icons ?? []) if (!exists(i.src)) fail(`manifest.webmanifest: icon ${i.src} not found`)
+} catch (e) { fail(`manifest.webmanifest: ${e.message}`) }
+for (const f of ['apple-touch-icon.png', '.well-known/security.txt', 'og-image.png', 'favicon.svg']) if (!existsSync(join(root, f))) fail(`${f} missing`)
+if (!/rel="manifest"/.test(home) || !/rel="apple-touch-icon"/.test(home)) fail('/: missing manifest or apple-touch-icon link')
 
 if (errors.length) { console.error(`SEO check failed (${errors.length}):\n- ` + errors.join('\n- ')); process.exit(1) }
 console.log(`SEO check passed: ${htmls.length} pages, ${locs.length} sitemap URLs, unique titles and descriptions, valid JSON-LD, no broken internal links.`)

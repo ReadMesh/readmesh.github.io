@@ -1,0 +1,118 @@
+{
+ "features": {
+  "h": "d74a29d78ad6",
+  "d": "2026-12-20"
+ },
+ "pdf-reader": {
+  "h": "f044a45c5311",
+  "d": "2026-12-20"
+ },
+ "epub-reader": {
+  "h": "7a14fc46cd3b",
+  "d": "2026-12-20"
+ },
+ "audiobook-player": {
+  "h": "ff046f855927",
+  "d": "2026-12-20"
+ },
+ "collaborative-reading": {
+  "h": "6ac57df81c69",
+  "d": "2026-12-20"
+ },
+ "synchronized-listening": {
+  "h": "8cc294e26643",
+  "d": "2026-12-20"
+ },
+ "annotations": {
+  "h": "49d8a489c652",
+  "d": "2026-12-20"
+ },
+ "ai-reading-assistant": {
+  "h": "dd12fe571934",
+  "d": "2026-12-20"
+ },
+ "book-clubs": {
+  "h": "04e9c0d157e9",
+  "d": "2026-12-20"
+ },
+ "study-groups": {
+  "h": "ad3ab71538f8",
+  "d": "2026-12-20"
+ },
+ "read-pdf-together": {
+  "h": "6231349401bf",
+  "d": "2026-12-20"
+ },
+ "classroom-reading": {
+  "h": "ebe75aba6bf1",
+  "d": "2026-12-20"
+ },
+ "notes-sharing": {
+  "h": "24e8032fb141",
+  "d": "2026-12-20"
+ },
+ "study-rooms": {
+  "h": "03915cdb0aff",
+  "d": "2026-12-20"
+ },
+ "discussion-rooms": {
+  "h": "943077846b5a",
+  "d": "2026-12-20"
+ },
+ "document-review-tool": {
+  "h": "8565bfe2b0ef",
+  "d": "2026-12-20"
+ },
+ "document-review-community": {
+  "h": "3da777d7bb2e",
+  "d": "2026-12-20"
+ },
+ "use-cases": {
+  "h": "3f4b1e811075",
+  "d": "2026-12-20"
+ },
+ "use-cases/book-clubs": {
+  "h": "7e035c728474",
+  "d": "2026-12-20"
+ },
+ "use-cases/research": {
+  "h": "af3d4e81520a",
+  "d": "2026-12-20"
+ },
+ "use-cases/education": {
+  "h": "e7ee0616a894",
+  "d": "2026-12-20"
+ },
+ "use-cases/open-source": {
+  "h": "93ea72bf76e8",
+  "d": "2026-12-20"
+ },
+ "demo": {
+  "h": "40bca9ea92d1",
+  "d": "2026-12-20"
+ },
+ "how-it-works": {
+  "h": "013ea897dfe5",
+  "d": "2026-12-20"
+ },
+ "about": {
+  "h": "e19816caf430",
+  "d": "2026-12-20"
+ },
+ "contact": {
+  "h": "d1faad90ae5b",
+  "d": "2026-12-20"
+ },
+ "privacy": {
+  "h": "2974401224e1",
+  "d": "2026-12-20"
+ },
+ "faq": {
+  "h": "c6b2acb83b18",
+  "d": "2026-12-20"
+ },
+ "/": {
+  "h": "ff7646f39f34",
+  "d": "2026-12-20"
+ }
+}
