@@ -135,7 +135,7 @@ export default function Home({ onEnter, onSettings, invite = '' }: { onEnter: (c
           <figcaption>Demo: a shared reading session from start to finish (73 seconds). <a href="/demo/">Read what it shows</a>.</figcaption>
         </figure>
         <h2>Private by design</h2>
-        <p className="explain">ReadMesh has no accounts and no analytics, and no ReadMesh server stores your files, notes or reading. Your browser is the room: the document travels directly to your readers over an encrypted peer-to-peer connection. Connection helpers can see network details such as IP addresses, never your documents. <a href="/privacy/">Read exactly what is and is not private</a>.</p>
+        <p className="explain">ReadMesh has no accounts and no analytics inside the app, and no ReadMesh server stores your files, notes or reading. Your browser is the room: the document travels directly to your readers over an encrypted peer-to-peer connection. Connection helpers can see network details such as IP addresses, never your documents. <a href="/privacy/">Read exactly what is and is not private</a>.</p>
       </section>
 
       <footer className="home-foot">
