@@ -6,7 +6,7 @@
     "role": "owner",
     "name": "Gurpreet Gandhi",
     "email": "gurpreetgandhi3@gmail.com",
-    "description": "Independent open-source developer and creator of ReadMesh, based in India. Currently employed full-time.",
+    "description": "Independent open-source developer and creator of ReadMesh, based in India. Currently employed full-time. My vision is to make collaborative digital reading accessible through free open-source software and affordable purpose-built reading devices for students, educators, researchers and professionals.",
     "webpageUrl": {
       "url": "https://readmesh.github.io/"
     }
@@ -15,7 +15,7 @@
     {
       "guid": "readmesh",
       "name": "ReadMesh",
-      "description": "ReadMesh is a free, MIT-licensed, browser-based collaborative reading platform for PDF, EPUB and audiobooks. It supports synchronized reading and listening, shared highlights, remarks, review lists and optional calls without requiring user accounts. Files are transferred directly between browsers without storage on a ReadMesh server. The project aims to support academic researchers, educators, libraries, reading communities and professional learning groups. The host browser tab must remain open. Accessibility has not yet been audited.",
+      "description": "ReadMesh is a free, MIT-licensed, browser-based collaborative reading platform for PDF, EPUB and audiobooks. It supports synchronized reading and listening, shared highlights, remarks, review lists and optional calls without requiring user accounts. Files are transferred directly between browsers without storage on a ReadMesh server. The host browser tab must remain open. Accessibility has not yet been audited. The long-term vision is to build an open-source collaborative reading ecosystem spanning browsers and dedicated physical devices. Proposed hardware includes affordable 1-bit monochrome reading devices for students and higher-end devices for offices, researchers and professionals. Future development will explore low-power hardware, accessible interfaces, open firmware, collaborative document review and interoperability with the existing browser application. Hardware development is currently at the concept stage. Funding will support feasibility studies, engineering, prototypes, testing, documentation and pilot programmes. The project aims to reduce barriers to digital learning and collaborative knowledge sharing while encouraging open-source contributions and sustainable development.",
       "webpageUrl": {
         "url": "https://readmesh.github.io/"
       },
@@ -32,9 +32,10 @@
         "webrtc",
         "pdf",
         "epub",
-        "audiobooks",
         "accessibility",
-        "reading"
+        "reading",
+        "open-hardware",
+        "embedded-systems"
       ]
     }
   ],
@@ -43,15 +44,39 @@
       {
         "guid": "bank-transfer",
         "type": "bank",
-        "description": "Bank transfer details will be provided privately to approved grant providers."
+        "description": "Bank transfer details will be provided privately to approved grant providers, subject to applicable permissions and grant requirements."
       }
     ],
     "plans": [
       {
         "guid": "readmesh-development",
         "status": "active",
-        "name": "ReadMesh 12-month development grant",
-        "description": "A 12-month development programme covering product development and reliability (INR 150000), accessibility audit and improvements (INR 100000), technical and privacy assessment (INR 75000), cross-browser and device testing (INR 75000), infrastructure and maintenance (INR 50000), and documentation and community development (INR 50000). Milestones: Months 1-3 technical assessment and reliability improvements; Months 4-6 accessibility audit and remediation; Months 7-9 target three institutional or community pilots; Months 10-12 documentation, contributor onboarding and sustainability roadmap. Quarterly public progress updates and community engagement are planned. The core software will remain MIT-licensed throughout the grant period.",
+        "name": "ReadMesh Core - Open-source software development",
+        "description": "12-month plan: development and reliability (INR 150000), accessibility (100000), technical and privacy assessment (75000), cross-browser testing (75000), infrastructure (50000), and documentation and community growth (50000). Target three pilot programmes, quarterly progress reports, contributor onboarding and a sustainability roadmap. Maintain MIT licensing.",
+        "amount": 500000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      },
+      {
+        "guid": "readmesh-student",
+        "status": "active",
+        "name": "ReadMesh Student - Affordable monochrome reading devices",
+        "description": "Develop affordable 1-bit monochrome reading device prototypes for students. Explore low-power displays, embedded hardware, open firmware, accessible interfaces and synchronized reading with shared highlights and remarks. Fund component research, prototype engineering, testing and educational pilots. Publish reusable designs and documentation, with a roadmap towards affordable production.",
+        "amount": 500000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      },
+      {
+        "guid": "readmesh-professional",
+        "status": "active",
+        "name": "ReadMesh Professional - Collaborative document review devices",
+        "description": "Prototype premium reading devices for offices, researchers and professionals. Explore larger high-resolution displays, stylus annotation, synchronized document review, shared remarks and browser interoperability. Fund hardware research, open firmware, prototype engineering, usability testing and workplace pilots. Publish technical documentation and evaluate sustainable production models.",
         "amount": 500000,
         "currency": "INR",
         "frequency": "one-time",
