@@ -1,9 +1,10 @@
 name: Lighthouse CI
-# Runs against the deployed site after each successful deploy, and on demand.
+# Manual only (Actions tab > Lighthouse CI > Run workflow). The automatic run after each deploy is switched off;
+# to turn it back on, uncomment the workflow_run block below.
 on:
-  workflow_run:
-    workflows: ["Deploy to GitHub Pages"]
-    types: [completed]
+  # workflow_run:
+  #   workflows: ["Deploy to GitHub Pages"]
+  #   types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
