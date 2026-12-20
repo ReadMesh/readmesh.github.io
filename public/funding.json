@@ -1,0 +1,64 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Gurpreet Gandhi",
+    "email": "gurpreetgandhi3@gmail.com",
+    "description": "Independent open-source developer and creator of ReadMesh, based in India. Currently employed full-time.",
+    "webpageUrl": {
+      "url": "https://readmesh.github.io/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "readmesh",
+      "name": "ReadMesh",
+      "description": "ReadMesh is a free, MIT-licensed, browser-based collaborative reading platform for PDF, EPUB and audiobooks. It supports synchronized reading and listening, shared highlights, remarks, review lists and optional calls without requiring user accounts. Files are transferred directly between browsers without storage on a ReadMesh server. The project aims to support academic researchers, educators, libraries, reading communities and professional learning groups. The host browser tab must remain open. Accessibility has not yet been audited.",
+      "webpageUrl": {
+        "url": "https://readmesh.github.io/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/ReadMesh/readmesh.github.io"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "education",
+        "collaboration",
+        "peer-to-peer",
+        "webrtc",
+        "pdf",
+        "epub",
+        "audiobooks",
+        "accessibility",
+        "reading"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank-transfer",
+        "type": "bank",
+        "description": "Bank transfer details will be provided privately to approved grant providers."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "readmesh-development",
+        "status": "active",
+        "name": "ReadMesh 12-month development grant",
+        "description": "A 12-month development programme covering product development and reliability (INR 150000), accessibility audit and improvements (INR 100000), technical and privacy assessment (INR 75000), cross-browser and device testing (INR 75000), infrastructure and maintenance (INR 50000), and documentation and community development (INR 50000). Milestones: Months 1-3 technical assessment and reliability improvements; Months 4-6 accessibility audit and remediation; Months 7-9 target three institutional or community pilots; Months 10-12 documentation, contributor onboarding and sustainability roadmap. Quarterly public progress updates and community engagement are planned. The core software will remain MIT-licensed throughout the grant period.",
+        "amount": 500000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      }
+    ]
+  }
+}
