@@ -6,12 +6,15 @@ import SettingsDialog from './components/SettingsDialog'
 
 const codeFromHash = () => location.hash.match(/^#\/s\/([A-Za-z0-9]{6}(?:~[A-Za-z0-9]{22}(?:~[A-Za-z0-9]{24})?)?)$/)?.[1] ?? null
 
+/** Analytics (home page only, after consent) must be off before any room is started or joined. */
+const analyticsOff = () => (window as unknown as { __rmAnalyticsOff?: () => void }).__rmAnalyticsOff?.()
+
 export default function App() {
   const [code, setCode] = useState<string | null>(null)
   const [settings, setSettings] = useState(false)
   const [invite, setInvite] = useState('') // an invite link was opened but we do not know the visitor's name yet
 
-  const enter = (c: string) => { location.hash = `#/s/${c}`; setCode(c) }
+  const enter = (c: string) => { analyticsOff(); location.hash = `#/s/${c}`; setCode(c) }
   const leave = () => { history.replaceState(null, '', location.pathname); setCode(null) }
 
   // Private reading rooms must never be indexed: tell search engines so while a room is open.
@@ -26,6 +29,7 @@ export default function App() {
   useEffect(() => {
     const c = codeFromHash()
     if (!c) return
+    analyticsOff()
     if (!getName()) { setInvite(location.href); return }
     setCode(c)
   }, [])
