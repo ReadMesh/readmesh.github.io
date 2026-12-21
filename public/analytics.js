@@ -1,8 +1,10 @@
-// Optional Google Analytics 4 tag (gtag.js) for the static information pages only (never loaded by the app or a reading room).
+// Optional Google Analytics 4 tag (gtag.js) for the home page and the static information pages. It is never active in a reading room:
+// it does not start on a room URL, and the app calls window.__rmAnalyticsOff() before a room is started or joined.
 // Nothing from Google is requested until the visitor presses Accept. Do Not Track and Global Privacy Control count as Decline.
 (function () {
   var ID = 'G-4YFWWM3GTC', KEY = 'readmesh.analytics'
-  if (location.hash.indexOf('~') > -1) return // an invite link: never track
+  if (location.hash.indexOf('~') > -1 || location.hash.indexOf('#/s/') === 0) return // a room or an invite link: never track
+  window.__rmAnalyticsOff = function () { window['ga-disable-' + ID] = true; var b = document.getElementById('rm-consent'); if (b) b.remove() } // official GA opt-out flag; stays on for the rest of this page visit
   var nav = navigator
   var optedOut = nav.globalPrivacyControl === true || nav.doNotTrack === '1' || window.doNotTrack === '1'
   var store = { get: function () { try { return localStorage.getItem(KEY) } catch (e) { return null } }, set: function (v) { try { localStorage.setItem(KEY, v) } catch (e) {} } }
@@ -32,8 +34,9 @@
   function banner() {
     var old = document.getElementById('rm-consent'); if (old) old.remove()
     var d = document.createElement('div')
+    if (!document.getElementById('rm-consent-css')) { var l = document.createElement('link'); l.id = 'rm-consent-css'; l.rel = 'stylesheet'; l.href = '/consent.css'; document.head.appendChild(l) }
     d.id = 'rm-consent'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Analytics choice')
-    d.innerHTML = '<p><b>Analytics on these pages?</b> These information pages can use Google Analytics to count visits. The reading app itself never does. Your choice is saved on this device. <a href="/privacy/#analytics">Details</a></p>' +
+    d.innerHTML = '<p><b>Analytics on these pages?</b> The home page and information pages can use Google Analytics to count visits. Reading rooms never do. Your choice is saved on this device. <a href="/privacy/#analytics">Details</a></p>' +
       '<div><button type="button" data-v="denied">Decline</button><button type="button" data-v="granted">Accept</button></div>'
     d.addEventListener('click', function (e) {
       var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v')

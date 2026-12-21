@@ -50,7 +50,7 @@ const footer = () => `<footer class="site">
 <div><h2>Guides</h2><ul>${guides.map((g) => `<li><a href="/${g.slug}/">${esc(g.name)}</a></li>`).join('')}</ul></div>
 <div><h2>ReadMesh</h2><ul>${PAGES.filter((p) => p.group === 'site').map((p) => `<li><a href="/${p.slug}/">${esc(p.h1.replace(/^About ReadMesh$/, 'About').replace(/^Contact ReadMesh$/, 'Contact'))}</a></li>`).join('')}<li><a href="/">Open the app</a></li><li><a href="${SITE.repo}" rel="noopener">Source code</a></li></ul></div>
 </div>
-<p class="fine">${esc(SITE.name)}: ${esc(SITE.category.toLowerCase())}. ${esc(SITE.tagline)} No accounts. No tracking in the app. These information pages use Google Analytics only if you accept (<a href="/privacy/#analytics" data-analytics-choice>change your choice</a>).</p>
+<p class="fine">${esc(SITE.name)}: ${esc(SITE.category.toLowerCase())}. ${esc(SITE.tagline)} No accounts. No tracking in reading rooms. The home page and these information pages use Google Analytics only if you accept (<a href="/privacy/#analytics" data-analytics-choice>change your choice</a>).</p>
 </footer>`
 
 function page(p, modified) {
@@ -144,6 +144,7 @@ function notFound() {
 <ul>${links.map((l) => `<li><a href="${l}">${esc(label(l.replace(/^\/|\/$/g, '')))}</a></li>`).join('')}</ul>
 <p class="cta"><a class="btn" href="/">Start a Reading Room</a></p>
 </main>
+<script src="/analytics.js" defer></script>
 </body>
 </html>
 `
@@ -174,11 +175,11 @@ ul.soon{padding-left:1.2em}ul.soon li{color:#4a3f6b}
 footer.site{border-top:1px solid #e3deee;padding:26px 24px;color:#6b6283;font:14.5px system-ui,sans-serif;background:#fff}footer.site .cols{max-width:46rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 56px}footer.site h2{font-size:14px;margin:0 0 6px;color:#241b3d}footer.site ul{list-style:none;margin:0;padding:0}footer.site li{margin:2px 0}footer.site a{color:#4a3f6b;display:inline-block;padding:3px 0}.fine{max-width:46rem;margin:18px auto 0;font-size:13px}
 code{font:.9em ui-monospace,monospace;background:#efeaf7;padding:1px 5px;border-radius:4px}
 figure.demo{margin:1.4rem 0}figure.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#241b3d;border-radius:12px}ul.usecases{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}ul.usecases a{display:block;height:100%;padding:14px 16px;border:1px solid #d9d3e8;border-radius:12px;background:#fff;text-decoration:none;color:inherit}ul.usecases a:hover{border-color:#9b2c55}ul.usecases b{display:block;color:#241b3d;margin-bottom:3px}
-#rm-consent{position:fixed;left:12px;right:12px;bottom:12px;max-width:38rem;margin:0 auto;z-index:50;background:#fff;color:#241b3d;border:1px solid #cfc7e2;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px rgba(36,27,61,.18);font:14.5px/1.5 system-ui,sans-serif}#rm-consent p{margin:0 0 12px}#rm-consent div{display:flex;gap:10px;justify-content:flex-end}#rm-consent button{font:600 14.5px system-ui,sans-serif;padding:9px 18px;min-height:40px;border-radius:8px;border:1px solid #9b2c55;background:#fff;color:#9b2c55;cursor:pointer}#rm-consent button[data-v=granted]{background:#9b2c55;color:#fff}#rm-consent button:focus-visible{outline:3px solid #241b3d;outline-offset:2px}
-@media (prefers-color-scheme:dark){#rm-consent{background:#1e1829;color:#ece8f5;border-color:#2e2740}#rm-consent button{background:#1e1829;color:#f0b7cb;border-color:#f0b7cb}#rm-consent button[data-v=granted]{background:#f0b7cb;color:#17121f}}
 @media (prefers-color-scheme:dark){body{background:#17121f;color:#ece8f5}header.site,footer.site{background:#1e1829;border-color:#2e2740}.brand,footer.site h2{color:#ece8f5}header.site nav a,footer.site a{color:#bdb3d6}.lead,ul.soon li{color:#bdb3d6}a{color:#f08bb0}figure img{border-color:#2e2740;box-shadow:none}.related{border-color:#2e2740}code{background:#2a2238}.btn{background:#c24274}.btn.ghost{background:transparent;color:#f08bb0;border-color:#f08bb0}.crumbs ol,.crumbs a,figcaption,.fine{color:#9d93b8}}
 `)
 
+writeFileSync(join(pub, 'consent.css'), `#rm-consent{position:fixed;left:12px;right:12px;bottom:12px;max-width:38rem;margin:0 auto;z-index:50;background:#fff;color:#241b3d;border:1px solid #cfc7e2;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px rgba(36,27,61,.18);font:14.5px/1.5 system-ui,sans-serif}#rm-consent p{margin:0 0 12px}#rm-consent div{display:flex;gap:10px;justify-content:flex-end}#rm-consent button{font:600 14.5px system-ui,sans-serif;padding:9px 18px;min-height:40px;border-radius:8px;border:1px solid #9b2c55;background:#fff;color:#9b2c55;cursor:pointer}#rm-consent button[data-v=granted]{background:#9b2c55;color:#fff}#rm-consent button:focus-visible{outline:3px solid #241b3d;outline-offset:2px}
+@media (prefers-color-scheme:dark){#rm-consent{background:#1e1829;color:#ece8f5;border-color:#2e2740}#rm-consent button{background:#1e1829;color:#f0b7cb;border-color:#f0b7cb}#rm-consent button[data-v=granted]{background:#f0b7cb;color:#17121f}}\n`)
 
 // 4. llms.txt
 writeFileSync(join(pub, 'llms.txt'), `# ${SITE.name}
@@ -223,7 +224,7 @@ const home = `<!--seo:static-->
         <h2>Private by design</h2>
         <p class="explain">${SITE.name} has no accounts and no analytics inside the app, and no ${SITE.name} server stores your files, notes or reading. Your browser is the room: the document travels directly to your readers over an encrypted peer-to-peer connection. Connection helpers can see network details such as IP addresses, never your documents. <a href="/privacy/">Read exactly what is and is not private</a>.</p>
       </section>
-      <footer class="home-foot"><nav aria-label="Learn more"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="${SITE.repo}" rel="noopener">Source code</a></nav></footer>
+      <footer class="home-foot"><nav aria-label="Learn more"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="${SITE.repo}" rel="noopener">Source code</a><a href="/privacy/#analytics" data-analytics-choice>Analytics choice</a></nav></footer>
     </main>
     <!--/seo:static-->`
 const homeDate = stamp('/', home)
