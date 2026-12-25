@@ -50,7 +50,7 @@ const footer = () => `<footer class="site">
 <div><h2>Guides</h2><ul>${guides.map((g) => `<li><a href="/${g.slug}/">${esc(g.name)}</a></li>`).join('')}</ul></div>
 <div><h2>ReadMesh</h2><ul>${PAGES.filter((p) => p.group === 'site').map((p) => `<li><a href="/${p.slug}/">${esc(p.h1.replace(/^About ReadMesh$/, 'About').replace(/^Contact ReadMesh$/, 'Contact'))}</a></li>`).join('')}<li><a href="/">Open the app</a></li><li><a href="${SITE.repo}" rel="noopener">Source code</a></li></ul></div>
 </div>
-<p class="fine">${esc(SITE.name)}: ${esc(SITE.category.toLowerCase())}. ${esc(SITE.tagline)} No accounts. No tracking in reading rooms. The home page and these information pages use Google Analytics only if you accept (<a href="/privacy/#analytics" data-analytics-choice>change your choice</a>).</p>
+<p class="fine">${esc(SITE.name)}: ${esc(SITE.category.toLowerCase())}. ${esc(SITE.tagline)} No accounts. No tracking in reading rooms. The home page and these information pages count visits with Google Analytics, without cookies unless you accept (<a href="/privacy/#analytics" data-analytics-choice>change your choice</a>).</p>
 </footer>`
 
 function page(p, modified) {
@@ -184,7 +184,7 @@ writeFileSync(join(pub, 'consent.css'), `#rm-consent{position:fixed;left:12px;ri
 // 4. llms.txt
 writeFileSync(join(pub, 'llms.txt'), `# ${SITE.name}
 
-> ${SITE.name} (product: ${SITE.product}) is a free ${SITE.category.toLowerCase()} for reading PDFs and EPUBs and listening to audiobooks together, at the same moment, with other people. One person hosts a room and shares a link; everyone reads or listens together, marks passages and replies in the margin. There are no accounts and no analytics inside the app (the information pages offer optional Google Analytics, off until accepted), and no ${SITE.name} server stores files, notes or reading activity: the file travels directly from the host's browser to each guest's browser over an encrypted WebRTC peer-to-peer connection.
+> ${SITE.name} (product: ${SITE.product}) is a free ${SITE.category.toLowerCase()} for reading PDFs and EPUBs and listening to audiobooks together, at the same moment, with other people. One person hosts a room and shares a link; everyone reads or listens together, marks passages and replies in the margin. There are no accounts and no analytics inside the app (the home page and information pages count visits with Google Analytics in a cookieless mode unless you accept, and you can decline), and no ${SITE.name} server stores files, notes or reading activity: the file travels directly from the host's browser to each guest's browser over an encrypted WebRTC peer-to-peer connection.
 
 Important limits: the host's browser is the room, so the host must keep the tab open and the room ends when the host leaves. Peers find each other through public signaling relays and STUN servers, which can see connection metadata such as IP addresses but never contents. The optional AI Assistant (PDF and EPUB only) sends the current page's text to the provider the user chose (Anthropic with their own key, or a local Ollama). The optional Call tab uses Jitsi, so audio and video are not peer-to-peer. Files are limited to 100 MB.
 
