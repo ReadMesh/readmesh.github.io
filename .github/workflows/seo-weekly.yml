@@ -1,0 +1,43 @@
+name: Weekly SEO check
+# Every Monday: checks the LIVE site (every sitemap page, canonicals, JSON-LD, images, 404, external links).
+# On failure it opens (or updates) one issue labelled "seo". Run it by hand from the Actions tab at any time.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        run: node scripts/check-live.mjs
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-report
+          path: seo-report.md
+      - name: Open or update the SEO issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create seo --color 1d76db --description "Automated SEO checks" 2>/dev/null || true
+          n=$(gh issue list --label seo --state open --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file seo-report.md; else gh issue create --label seo --title "Weekly SEO check failed" --body-file seo-report.md; fi
+      - name: Close the SEO issue when everything passes
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          n=$(gh issue list --label seo --state open --json number -q '.[0].number')
+          [ -n "$n" ] && gh issue close "$n" --comment "Weekly SEO check passes again." || true
+      - name: Fail the run if the check failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1

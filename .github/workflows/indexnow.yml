@@ -1,0 +1,27 @@
+name: IndexNow ping
+# After each successful deploy, tells Bing, Yandex and other IndexNow engines which pages changed (Google does not use IndexNow).
+# Best effort: a failure here never affects the deploy. Run by hand with "all" to resubmit every URL.
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every sitemap URL, not just the newest changes
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  ping:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sleep 60 # let GitHub Pages finish publishing
+      - run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}
+        continue-on-error: true
