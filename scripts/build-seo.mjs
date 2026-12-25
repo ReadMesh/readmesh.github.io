@@ -43,7 +43,7 @@ function jpegSize(file) {
 const ORG_ID = SITE.url + '/#organization'
 const PERSON_ID = SITE.url + '/#maintainer'
 const person = { '@type': 'Person', '@id': PERSON_ID, name: M.name, jobTitle: M.role, url: SITE.url + '/about/#maintainer', worksFor: { '@id': ORG_ID } }
-const OG = { url: SITE.url + '/og-image.png', w: 1200, h: 630, alt: 'ReadMesh: be on the same page.' }
+const OG = { url: SITE.url + '/og-image.png', w: 1200, h: 630, alt: 'ReadMesh: Read Together. Learn Together.' }
 const WEBPAGE_TYPE = { about: 'AboutPage', contact: 'ContactPage', 'use-cases': 'CollectionPage', features: 'CollectionPage' }
 const byslug = Object.fromEntries(PAGES.map((p) => [p.slug, p]))
 const label = (slug) => guides.find((g) => g.slug === slug)?.name ?? byslug[slug]?.short ?? byslug[slug]?.h1 ?? slug
