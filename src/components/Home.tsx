@@ -130,7 +130,7 @@ export default function Home({ onEnter, onSettings, invite = '' }: { onEnter: (c
           ))}
         </ul>
         <figure className="demo">
-          <video controls preload="none" playsInline width={1280} height={720} poster="/video/readmesh-demo.jpg" aria-label="ReadMesh demo: read the same page, together">
+          <video controls preload="none" playsInline width={720} height={720} poster="/video/readmesh-demo.jpg" aria-label="ReadMesh demo: read the same page, together">
             <source src="/video/readmesh-demo.mp4" type="video/mp4" />
             Your browser cannot play this video. <a href="/video/readmesh-demo.mp4">Download the demo (MP4)</a>.
           </video>

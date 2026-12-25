@@ -253,11 +253,11 @@ const BASE = [
     desc: 'Watch ReadMesh in action: start a reading session, join from another device, follow the same page, highlight, discuss live and set up the optional assistant. Free and open source.',
     h1: 'ReadMesh demo: read the same page, together', lead: 'A 73-second walkthrough of a shared reading session from start to finish.', video: true,
     body: `<h2>What the video shows</h2>
-<ul><li>Starting a reading session from a PDF in the browser.</li><li>Joining the same session from a second device with an invite link, with the document sent directly between the browsers.</li><li>Both screens showing the same page while the presenter moves through the book.</li><li>Highlights and remarks appearing for everyone, and a live discussion.</li><li>The Settings panel where the optional assistant is set up.</li></ul>
+<ul><li>Starting a reading session from a book file in the browser on a tablet and a monitor.</li><li>Joining the same session from a second device with an invite link, with the document sent directly between the browsers.</li><li>Both screens showing the same page while the presenter moves through the book.</li><li>Highlights and remarks appearing for everyone, and a live discussion.</li><li>The Settings panel where the optional assistant is set up.</li><li>The Call tab, where a voice and video call can be started inside the room.</li></ul>
 <h2>Try it yourself</h2>
 <p>Everything in the video works in a normal browser. <a href="/">Start a reading room</a>, choose a PDF, EPUB or audiobook and send the link to a friend. It is free, open source and needs no account.</p>
 <h2>Good to know</h2>
-<ul><li>The video was recorded on an earlier build, so some screens look slightly different from the current app.</li><li>The video has narration and music. A text description is above for anyone who cannot play it.</li></ul>
+<ul><li>The video was recorded on an earlier version of the app, when it was called Pagemates, so the colours and some screens differ from the current app. The steps are the same.</li><li>The title cards in the video are short slogans. For what ReadMesh does and does not do, including what relays and optional features can see, read the <a href="/privacy/">privacy page</a>.</li><li>The video has an audio track and on-screen text. A text description is above for anyone who cannot play it.</li></ul>
 <h2>Next</h2>
 <p>See the <a href="/use-cases/">use cases</a>, read <a href="/how-it-works/">how it works</a> or check the <a href="/privacy/">privacy page</a> for what is and is not seen.</p>`,
     related: ['use-cases', 'features', 'how-it-works'],
@@ -390,7 +390,7 @@ const BASE = [
 export const PAGES = [...GUIDES_V2, ...GUIDES_V3, ...BASE].concat(NEW_PAGES)
 
 export const VIDEO = {
-  file: '/video/readmesh-demo.mp4', poster: '/video/readmesh-demo.jpg', duration: 73, iso: 'PT1M13S', uploadDate: '2026-12-20',
+  file: '/video/readmesh-demo.mp4', poster: '/video/readmesh-demo.jpg', duration: 73, iso: 'PT1M13S', uploadDate: '2026-12-26',
   name: 'ReadMesh demo: read the same page, together',
   description: 'A walkthrough of ReadMesh: start a shared reading session, join from another device, follow the same page, highlight and discuss live. Free, open source and browser-based.',
 }
