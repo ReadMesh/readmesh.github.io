@@ -1,118 +1,130 @@
 {
  "features": {
-  "h": "0efbc3586ff5",
+  "h": "80d1ef8a5248",
   "d": "2026-12-25"
  },
  "pdf-reader": {
-  "h": "7b29eb10ff87",
+  "h": "86eddc2f4938",
   "d": "2026-12-25"
  },
  "epub-reader": {
-  "h": "cf8843889db8",
+  "h": "ad887c9ad646",
   "d": "2026-12-25"
  },
  "audiobook-player": {
-  "h": "e7a0fad758da",
+  "h": "ba5058b19711",
   "d": "2026-12-25"
  },
  "collaborative-reading": {
-  "h": "9acf13ae7f8e",
+  "h": "d40bd76ed29d",
   "d": "2026-12-25"
  },
  "synchronized-listening": {
-  "h": "c239169174c1",
+  "h": "27562b7a7697",
   "d": "2026-12-25"
  },
  "annotations": {
-  "h": "783bb35bff5b",
+  "h": "2bc05660e029",
   "d": "2026-12-25"
  },
  "ai-reading-assistant": {
-  "h": "75838bdb8151",
+  "h": "2afa75cdaeb6",
   "d": "2026-12-25"
  },
  "book-clubs": {
-  "h": "5dc63e299455",
+  "h": "cdcf59f60da5",
   "d": "2026-12-25"
  },
  "study-groups": {
-  "h": "1434d68e8173",
+  "h": "91c95508627e",
   "d": "2026-12-25"
  },
  "read-pdf-together": {
-  "h": "b5ce2cb96d43",
+  "h": "7b1a19e1c81d",
   "d": "2026-12-25"
  },
  "classroom-reading": {
-  "h": "a27de7ad9884",
+  "h": "44ee16f27365",
   "d": "2026-12-25"
  },
  "notes-sharing": {
-  "h": "21e45b510c0f",
+  "h": "60e716f7de7a",
   "d": "2026-12-25"
  },
  "study-rooms": {
-  "h": "1323f22777a5",
+  "h": "52505e65f0b2",
   "d": "2026-12-25"
  },
  "discussion-rooms": {
-  "h": "5e4b293bd03f",
+  "h": "dafe5de51dfe",
   "d": "2026-12-25"
  },
  "document-review-tool": {
-  "h": "6cf3d188d153",
+  "h": "d6535a8c6fb5",
   "d": "2026-12-25"
  },
  "document-review-community": {
-  "h": "b3f1773b0e91",
+  "h": "f0fbf64f6296",
   "d": "2026-12-25"
  },
  "use-cases": {
-  "h": "c3b80ca35da6",
+  "h": "fd43ecb0053f",
   "d": "2026-12-25"
  },
  "use-cases/book-clubs": {
-  "h": "9f5a248f443a",
+  "h": "3b65bf52692c",
   "d": "2026-12-25"
  },
  "use-cases/research": {
-  "h": "bbbb569cb671",
+  "h": "3a3ec034ea48",
   "d": "2026-12-25"
  },
  "use-cases/education": {
-  "h": "9a73bc6039ce",
+  "h": "8ee0c462be7c",
   "d": "2026-12-25"
  },
  "use-cases/open-source": {
-  "h": "4d1f10f0bf01",
+  "h": "d9db9fbf0c8f",
   "d": "2026-12-25"
  },
  "demo": {
-  "h": "eeae4e05e9e6",
+  "h": "ef6379c879d6",
   "d": "2026-12-25"
  },
  "how-it-works": {
-  "h": "6d3293f6dc54",
+  "h": "9002f84bd74b",
   "d": "2026-12-25"
  },
  "about": {
-  "h": "c9372f0d5157",
+  "h": "9130ac908644",
   "d": "2026-12-25"
  },
  "contact": {
-  "h": "0421345d9b8a",
+  "h": "357098994f35",
   "d": "2026-12-25"
  },
  "privacy": {
-  "h": "5a2fe6a377b9",
+  "h": "af0052992ea8",
   "d": "2026-12-25"
  },
  "faq": {
-  "h": "9445ef898322",
+  "h": "5499af4bb5c0",
   "d": "2026-12-25"
  },
  "/": {
-  "h": "66e22e246020",
-  "d": "2026-12-21"
+  "h": "7c6432c85dd7",
+  "d": "2026-12-25"
+ },
+ "personal-reading": {
+  "h": "6e9a1d9d9b76",
+  "d": "2026-12-25"
+ },
+ "family-reading": {
+  "h": "3f93cf3fadd8",
+  "d": "2026-12-25"
+ },
+ "open-educational-resources": {
+  "h": "ea934a90e512",
+  "d": "2026-12-25"
  }
 }

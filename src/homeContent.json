@@ -1,0 +1,50 @@
+{
+  "title": "ReadMesh – Free Open-Source Collaborative Reading Platform",
+  "description": "Read PDFs, EPUBs and audiobooks together online with ReadMesh. Share highlights and remarks in real time. Free, open source and no accounts required.",
+  "h1": "Read Together. Learn Together.",
+  "lead": "Read PDFs and EPUBs, listen to audiobooks, share highlights and discuss knowledge together in real time. Free, open source and browser-based, with no accounts required.",
+  "what": { "h": "What is ReadMesh?", "p": "ReadMesh is free, open source, browser-based software for reading together. One person opens a PDF, EPUB or audiobook and shares a link. Everyone reads or listens at the same moment, highlights passages and replies in the margin. It needs no accounts and is released under the MIT licence." },
+  "how": { "h": "How collaborative reading works", "steps": [
+    "Open ReadMesh, enter your name and choose a PDF, EPUB or audio file under \"Start a session\".",
+    "Select \"Create reading room\". Your browser becomes the room and keeps the file.",
+    "Show the side panel, open the People tab and copy a one-time invite link. Choose how many people may use it and for how long.",
+    "Readers open the link in a browser. They choose Own pace, Follow or Present, so the group can move together or apart.",
+    "Highlight text, add remarks and reply to each other. The Review tab collects the notes."
+  ] },
+  "formats": { "h": "What you can read and listen to", "p": "ReadMesh opens PDF and EPUB files and audio files in MP3, M4A, M4B, AAC, OGG, Opus, WAV and FLAC format, as far as your browser can play them. Files can be up to 100 MB. ReadMesh does not host books; you bring a file you have the right to share." },
+  "can": { "h": "What it can do today", "items": [
+    "Keep everyone on the same page of a PDF or the same chapter of an EPUB.",
+    "Play an audiobook in step across the room, within a few seconds.",
+    "Share highlights, bookmarks and remarks, or keep them private.",
+    "Optional voice and video Call (provided by Jitsi) and an optional AI Assistant that uses your own key.",
+    "Protected rooms that put each reader's name over the page and block copy and print. They discourage copying; they cannot stop screenshots.",
+    "One-time invite links that expire, so a link cannot be passed around freely."
+  ] },
+  "audiences": { "h": "Guides for how you read", "items": [
+    { "name": "Education and study groups", "href": "/study-rooms/", "text": "Read a text with students or classmates and keep the questions with the page." },
+    { "name": "Book clubs", "href": "/book-clubs/", "text": "Run a read-along or a listening evening without accounts." },
+    { "name": "Focused personal reading", "href": "/personal-reading/", "text": "Read alone in the browser, then invite someone when you want company." },
+    { "name": "Research and document review", "href": "/document-review-tool/", "text": "Discuss a paper or draft with a team, and know the limits." },
+    { "name": "Family reading", "href": "/family-reading/", "text": "Parent-led reading with relatives who live far away." },
+    { "name": "Open educational resources", "href": "/open-educational-resources/", "text": "Read authorised open material together, with the licence in mind." }
+  ] },
+  "privacy": { "h": "How documents travel, and what stays private", "p": "The host's browser sends the file directly to each reader's browser over an encrypted WebRTC connection. No ReadMesh server stores your files, notes or reading, and there is no analytics inside the app. Public signaling relays and STUN servers help browsers find each other and can see connection details such as IP addresses, never your documents. The optional Call uses Jitsi, and the optional Assistant sends the current page's text to the provider you choose.", "link": "Read exactly what is and is not private" },
+  "open": { "h": "Free and open source", "p": "ReadMesh is MIT-licensed and its code is public. It is maintained by Gurpreet Gandhi, founder of ReadMesh." },
+  "limits": { "h": "Limits to know about", "items": [
+    "The host's browser tab must stay open. The room ends when the host leaves.",
+    "ReadMesh cannot prevent screenshots, screen recording or photos of the screen.",
+    "There are no accounts, class rosters, LMS integration or single sign-on.",
+    "Accessibility has not been audited.",
+    "It cannot block other tabs or apps, so focus still depends on your device.",
+    "Institutional use may need technical, legal and accessibility review."
+  ] },
+  "faq": { "h": "Quick answers", "qa": [
+    ["Is ReadMesh free?", "Yes. It is free to use and open source under the MIT licence."],
+    ["Do I need an account?", "No. Enter a name, open a file and share the link."],
+    ["Does ReadMesh store my documents?", "No ReadMesh server stores them. They go from the host's browser to each reader's browser."],
+    ["Can I read an EPUB with a friend?", "Yes. Open the EPUB, invite them, and read the same chapter with shared notes."],
+    ["Can we listen to an audiobook together?", "Yes. The host presents and listeners follow, so playback stays in step."],
+    ["Does it work without an LMS?", "Yes. It is a standalone page and does not connect to any LMS."]
+  ] },
+  "credit": "Maintained by Gurpreet Gandhi, founder of ReadMesh. Last reviewed 25 December 2026."
+}

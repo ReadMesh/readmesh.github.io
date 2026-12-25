@@ -4,6 +4,15 @@
 
 Important limits: the host's browser is the room, so the host must keep the tab open and the room ends when the host leaves. Peers find each other through public signaling relays and STUN servers, which can see connection metadata such as IP addresses but never contents. The optional AI Assistant (PDF and EPUB only) sends the current page's text to the provider the user chose (Anthropic with their own key, or a local Ollama). The optional Call tab uses Jitsi, so audio and video are not peer-to-peer. Files are limited to 100 MB.
 
+## Facts
+
+- Mission: Make knowledge a shared experience.
+- Licence: MIT (https://github.com/ReadMesh/readmesh.github.io/blob/main/LICENSE). Source: https://github.com/ReadMesh/readmesh.github.io. Version: 2.0.0.
+- Maintained by Gurpreet Gandhi, founder of ReadMesh (an open source project, not a registered company).
+- Formats: PDF, EPUB and audio (MP3, M4A, M4B, AAC, OGG, Opus, WAV, FLAC), up to 100 MB, as far as the browser supports them.
+- Not available: screenshot prevention, accounts, class rosters, LMS or single sign-on integration, focus timers, personal libraries, hardware. No accessibility audit has been done.
+- ReadMesh is not affiliated with or endorsed by any educational repository or government platform mentioned on its pages.
+
 ## Product
 
 - [Open the app](https://readmesh.github.io/): start a Reading Room or join one with an invite link.
@@ -41,6 +50,9 @@ Important limits: the host's browser is the room, so the host must keep the tab 
 - [Discussion rooms](https://readmesh.github.io/discussion-rooms/): Discuss a document or book with the page open in front of everyone.
 - [Document review tool](https://readmesh.github.io/document-review-tool/): Review a PDF with your team privately. One-time links, protected rooms.
 - [Document review community](https://readmesh.github.io/document-review-community/): Gather reviewers around a paper, policy or draft in one room.
+- [Focused reading](https://readmesh.github.io/personal-reading/): Read alone in your browser with no sign-up, and invite someone later.
+- [Family reading](https://readmesh.github.io/family-reading/): Parent-led reading and listening with relatives far away.
+- [Open educational resources](https://readmesh.github.io/open-educational-resources/): Read authorised open material together, with the licence in mind.
 
 ## Optional
 

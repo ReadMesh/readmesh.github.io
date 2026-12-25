@@ -428,3 +428,5 @@ figure.demo { margin: 22px 0 8px; } figure.demo video { display: block; width: 1
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .hl { background-size: 100% 100%; }
 }
+
+.learn { margin-top: 40px; } .learn h2 { font: 600 24px var(--serif); margin: 36px 0 12px; } .learn h2:first-child { margin-top: 0; } .learn h3 { font: 600 17px var(--serif); margin: 18px 0 4px; } .learn ol, .learn ul.explain { padding-left: 1.3em; } .learn li { margin: 4px 0; } .credit { color: var(--muted); font-size: 14px; margin-top: 28px; }

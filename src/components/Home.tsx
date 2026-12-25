@@ -4,7 +4,9 @@ import { stripExt, createSession, forgetSession, hostedSessions, joinSession } f
 import type { Saved } from '../net/db'
 import { getName, setName } from '../identity'
 import { THEME_ICON, THEME_LABEL, useTheme } from '../theme'
+import home from '../homeContent.json'
 import HeroSheet from './HeroSheet'
+import HomeSections from './HomeSections'
 import Icon from './Icon'
 
 const USE_CASES = [
@@ -55,8 +57,8 @@ export default function Home({ onEnter, onSettings, invite = '' }: { onEnter: (c
               <button className="primary" disabled={busy} onClick={() => go(() => joinSession(invite, name))}>Join session</button>
             </div>
           )}
-          <h1>ReadMesh: Be on the Same Page</h1>
-          <p className="lead">Read the same page, together. Turn reading into a shared experience. Read together. Listen together. Learn together. Open a PDF, EPUB or audiobook, share a link, and read or listen at the same moment. Mark what matters and reply in the margin. Nothing is uploaded to a server: the file goes straight from your browser to theirs.</p>
+          <h1>{home.h1}</h1>
+          <p className="lead">{home.lead}</p>
           <p className="cta-row">
             <button className="primary" onClick={() => document.getElementById('start')?.scrollIntoView({ behavior: 'smooth' })}>Start reading together</button>
             <button onClick={() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })}>Explore ReadMesh</button>
@@ -134,9 +136,8 @@ export default function Home({ onEnter, onSettings, invite = '' }: { onEnter: (c
           </video>
           <figcaption>Demo: a shared reading session from start to finish (73 seconds). <a href="/demo/">Read what it shows</a>.</figcaption>
         </figure>
-        <h2>Private by design</h2>
-        <p className="explain">ReadMesh has no accounts and no analytics inside the app, and no ReadMesh server stores your files, notes or reading. Your browser is the room: the document travels directly to your readers over an encrypted peer-to-peer connection. Connection helpers can see network details such as IP addresses, never your documents. <a href="/privacy/">Read exactly what is and is not private</a>.</p>
       </section>
+      <HomeSections />
 
       <footer className="home-foot">
         <nav aria-label="Learn more"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="https://github.com/ReadMesh/readmesh.github.io" rel="noopener">Source code</a><a href="/privacy/#analytics" data-analytics-choice>Analytics choice</a></nav>
