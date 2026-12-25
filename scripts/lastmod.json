@@ -68,27 +68,27 @@
   "d": "2026-12-25"
  },
  "use-cases": {
-  "h": "06b9066e061e",
+  "h": "309716571fe6",
   "d": "2026-12-25"
  },
  "use-cases/book-clubs": {
-  "h": "bcf6fba1a9a7",
+  "h": "759a73c8abd9",
   "d": "2026-12-25"
  },
  "use-cases/research": {
-  "h": "ed9f37c903fb",
+  "h": "ad1b936b23ba",
   "d": "2026-12-25"
  },
  "use-cases/education": {
-  "h": "d36d18e64650",
+  "h": "0fa60c557de3",
   "d": "2026-12-25"
  },
  "use-cases/open-source": {
-  "h": "0dac2733c737",
+  "h": "f398aa4893d1",
   "d": "2026-12-25"
  },
  "demo": {
-  "h": "5c080cbf3fbf",
+  "h": "50be763de6b6",
   "d": "2026-12-25"
  },
  "how-it-works": {
