@@ -1,7 +1,9 @@
 name: Lighthouse CI
-# Manual only (Actions tab > Lighthouse CI > Run workflow). The automatic run after each deploy is switched off;
+# Runs every Monday and by hand (Actions tab > Lighthouse CI > Run workflow). The run after each deploy is switched off;
 # to turn it back on, uncomment the workflow_run block below.
 on:
+  schedule:
+    - cron: '47 6 * * 1'
   # workflow_run:
   #   workflows: ["Deploy to GitHub Pages"]
   #   types: [completed]
@@ -10,7 +12,7 @@ permissions:
   contents: read
 jobs:
   lighthouse:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
