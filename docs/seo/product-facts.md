@@ -15,7 +15,7 @@ Canonical facts for the website, README, GitHub About text, `llms.txt`, structur
 ## What it does today (verified in the app)
 - Read PDF and EPUB together at the same moment; listen to audio together.
 - Reading bar: **Own pace**, **Follow** (stay with the presenter), **Present** (everyone who follows turns pages with you). A reading rail shows where each reader is.
-- Marks tab: bookmarks, highlights (PDF and EPUB) and remarks with replies, shared or private. Review tab lists notes. People tab lists people and holds **Invite someone**. Side panel is shown with **Show side panel** on desktop.
+- Marks tab: bookmarks, highlights (PDF and EPUB) and remarks with replies, shared or private. Review tab lists notes in document order with "To discuss", "Discussed" and "All" filters, a Discussed tick per note, "Mine only", "Go to" and "Copy this list as text". Note types: Highlight, Remark, Summary (page, section or document) and Bookmark; "Only me" keeps a note private; replies go under remarks. People tab lists people and holds **Invite someone**. Side panel is shown with **Show side panel** on desktop.
 - Reading mode hides the controls. Zoom, fit modes (PDF), text size (EPUB) and playback speed (audio) are remembered on the device.
 - Invite links: one-time secrets. Choose One person, Up to 5 or Up to 25 people, and 15 minutes, 1 hour, 24 hours or 7 days (default one person, 24 hours). **Cancel open links** revokes unused links. Links carry the host's key.
 - Protected room (host switch "Protected room"): reader's name, room code and date over the page, page hidden when the window loses focus, copy, cut, print, save and context menu blocked. Discourages copying only.
@@ -40,7 +40,7 @@ GitHub Pages (hosting), public signaling relays and STUN servers, Jitsi (optiona
 - No accounts, class rosters, SSO or LMS integration. Not integrated with, affiliated with or endorsed by SWAYAM, NPTEL, e-PG Pathshala, DIKSHA, NDLI, OpenStax, Project Gutenberg or any other repository.
 - Accessibility has not been audited. Automated Lighthouse scores are not a WCAG claim.
 - Cannot block other tabs or apps.
-- No export of notes, audit trail, approvals, retention rules or admin controls.
+- Notes can be copied as plain text from the Review tab ("Copy this list as text"); there is no file export, audit trail, approvals, retention rules or admin controls.
 - Not suitable alone for legally privileged, medical, financial or other regulated documents.
 
 ## Ideas, not features (never describe as existing)

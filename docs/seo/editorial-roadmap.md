@@ -4,7 +4,8 @@ Rule: fewer, better pages. Each item needs a distinct search intent, steps check
 
 ## Month 1 (done in this change, plus follow-ups)
 - Done: homepage, `/pdf-reader/`, `/study-rooms/`, `/book-clubs/`, `/document-review-tool/`, `/personal-reading/`, `/family-reading/`, `/open-educational-resources/`, About, FAQ, llms.txt, structured data, quality gates.
-- Next: resolve the overlapping older guides (see `strategy.md`), add primary sources to `/epub-reader/`, `/audiobook-player/`, `/annotations/`, `/collaborative-reading/`, and answer-first blocks to them.
+- Done 2026-12-26: the six overlapping older guides rewritten with distinct angles (see `strategy.md`).
+- Next: add primary sources to `/epub-reader/`, `/audiobook-player/`, `/annotations/`, `/collaborative-reading/`, and answer-first blocks to them.
 - Owner actions: Search Console and Bing Webmaster Tools set-up, GitHub About text and topics aligned with `product-facts.md`.
 
 ## Month 2: distinct use-case content

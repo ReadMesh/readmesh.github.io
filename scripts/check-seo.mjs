@@ -60,7 +60,7 @@ const BAD = [
   [/\b(testimonial|award-winning|best-in-class|#1\b)/i, 'testimonial or superlative claim'],
 ]
 const texts = new Map(), inbound = new Map(htmls.map((f) => [route(f), 0]))
-const today = new Date().toISOString().slice(0, 10)
+const today = new Date(Date.now() + 864e5).toISOString().slice(0, 10) // UTC plus one day, so a review dated in a timezone ahead of UTC is not rejected
 for (const f of htmls) {
   const h = readFileSync(f, 'utf8'), r = route(f)
   const noScript = h.replace(/<script[\s\S]*?<\/script>/g, '')

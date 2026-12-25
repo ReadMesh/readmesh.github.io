@@ -29,12 +29,13 @@ Proposed routes from the brief are mapped to existing URLs. New URLs were added 
 | Open educational resources | new | `/open-educational-resources/` |
 | Privacy, About, FAQ | improved | `/privacy/`, `/about/`, `/faq/` |
 
-### Overlaps still to resolve (consolidation plan)
-GitHub Pages cannot issue 301 redirects, so merging means keeping a short stub page with a canonical link and a link to the owner, or accepting the old URL as a distinct narrower page. Proposed (needs owner approval):
-- `/study-groups/`, `/classroom-reading/`, `/discussion-rooms/` -> narrow each to a distinct angle or canonicalise to `/study-rooms/`.
-- `/read-pdf-together/` vs `/pdf-reader/` -> keep `/read-pdf-together/` as the short "how to" and `/pdf-reader/` as the full guide; ensure they link to each other and do not repeat sentences (the near-duplicate gate would flag overlap above 60%).
-- `/document-review-community/` vs `/document-review-tool/` -> the community page owns "reviewing with a group of volunteers", the tool page owns "team review".
-Do not delete URLs: they may already have links.
+### Overlaps: resolved by differentiation (2026-12-26)
+GitHub Pages cannot issue 301 redirects, so instead of merging, each older guide was rewritten around one distinct intent. URLs are kept because they may already have links.
+- `/study-rooms/`: set-up and tools for students and lecturers. `/study-groups/`: the weekly routine of a peer group (prepare, Review tab, copy the list). `/classroom-reading/`: a teacher-led lesson flow. `/discussion-rooms/`: facilitating a live discussion.
+- `/pdf-reader/`: the full guide with comparison. `/read-pdf-together/`: the 60-second quick start with a troubleshooting table.
+- `/document-review-tool/`: private team review and its limits. `/document-review-community/`: open review rounds of public drafts with volunteers.
+- `/notes-sharing/`: the four note types and who sees them. `/annotations/` remains the short feature overview.
+Still to do: deepen `/annotations/`, `/collaborative-reading/` and the four `/use-cases/` pages so they do not overlap the guides.
 
 ## Conversion pathways (existing destinations only)
 | Audience | Primary action | Supporting action |
