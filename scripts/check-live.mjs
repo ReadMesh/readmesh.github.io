@@ -63,7 +63,7 @@ try { const robots = await (await get(`${SITE}/robots.txt`)).text(); if (!new Re
 // 5. external links (4xx/5xx are errors; 403/429 and timeouts are warnings because sites block bots)
 await pool([...external.keys()], 5, async (u) => {
   try {
-    let r = await get(u, { method: 'HEAD', timeout: 15000 }); if (r.status === 405 || r.status === 403) r = await get(u, { timeout: 15000 })
+    let r = await get(u, { method: 'HEAD', timeout: 15000 }); if (r.status >= 400) r = await get(u, { timeout: 15000 }) // some servers answer HEAD with 404/405/403 but serve GET
     if (r.status === 403 || r.status === 429) warn(`external ${u}: HTTP ${r.status} (may block bots)`)
     else if (r.status >= 400) err(`external ${u}: HTTP ${r.status} (on ${[...external.get(u)].join(', ')})`)
   } catch (e) { warn(`external ${u}: ${e.name === 'AbortError' ? 'timed out' : e.message}`) }
