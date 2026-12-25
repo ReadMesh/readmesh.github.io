@@ -15,7 +15,7 @@ Edit `scripts/seo-content.mjs` (and `src/guides.json` for a new landing page), t
 
 ## Google Search Console
 1. Add a **URL prefix** property: `https://readmesh.github.io/` (Domain properties need DNS, which `github.io` does not offer).
-2. Verify with the HTML file `googlece51539bbdd201ba.html` (already deployed) or the meta tag in `index.html`.
+2. Verify with the meta tag in `index.html` (the old HTML-file token was removed; each Google account gets its own token, so a new owner adds theirs here).
 3. **Sitemaps** > add `sitemap.xml` > Submit.
 4. **URL inspection** > paste the homepage and a few guides > **Request indexing**.
 5. Check **Pages** and **Enhancements** (breadcrumbs, FAQ) after a few days.
