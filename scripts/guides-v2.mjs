@@ -140,7 +140,7 @@ export const GUIDES_V2 = [
     related: ['epub-reader', 'audiobook-player', 'use-cases/book-clubs', 'family-reading'],
   },
   {
-    slug: 'document-review-tool', group: 'guide', reviewed: REVIEWED, article: true,
+    slug: 'document-review-tool', group: 'guide', reviewed: '2026-12-26', article: true,
     title: 'Collaborative PDF Review Tool for Teams and Researchers',
     desc: 'Review a PDF with a team on the same page without uploading it to a platform. Steps, comparison, protected-room limits and when a specialised document system is the better choice.',
     h1: 'A tool for reviewing documents together', lead: 'Go through a draft, paper or handbook with your team on the same page, without uploading it.', image: 'pdf-room',
@@ -171,7 +171,7 @@ export const GUIDES_V2 = [
       faq: [
         ['Is the document stored by ReadMesh?', 'No ReadMesh server stores it. The host\'s browser keeps the session, and each reader\'s browser holds a copy while reading.'],
         ['Can I limit who joins?', 'Yes. Each invite link has a use limit (1, 5 or 25 people) and a lifetime (15 minutes to 7 days), and "Cancel open links" closes any that are unused.'],
-        ['Can reviewers export their comments?', 'The Review tab lists the notes in the room. There is no export or reporting feature today.'],
+        ['Can reviewers export their comments?', 'The Review tab lists the notes in the room and can copy the list as plain text. There is no file export or reporting feature today.'],
         ['Is it compliant with my industry rules?', 'ReadMesh makes no compliance claims. Ask your compliance team before using any new tool with sensitive documents.'],
       ],
       sources: [MDN, ['MDN: RTCPeerConnection', 'https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection', 'how the direct connection works']],
