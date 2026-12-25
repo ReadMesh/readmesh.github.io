@@ -78,5 +78,20 @@
     "slug": "document-review-community",
     "name": "Document review community",
     "blurb": "Gather reviewers around a paper, policy or draft in one room."
+  },
+  {
+    "slug": "personal-reading",
+    "name": "Focused reading",
+    "blurb": "Read alone in your browser with no sign-up, and invite someone later."
+  },
+  {
+    "slug": "family-reading",
+    "name": "Family reading",
+    "blurb": "Parent-led reading and listening with relatives far away."
+  },
+  {
+    "slug": "open-educational-resources",
+    "name": "Open educational resources",
+    "blurb": "Read authorised open material together, with the licence in mind."
   }
 ]

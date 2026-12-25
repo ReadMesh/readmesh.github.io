@@ -11,6 +11,9 @@ import { SITE, NAV, PAGES, VIDEO } from './seo-content.mjs'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pub = join(root, 'public')
 const guides = JSON.parse(readFileSync(join(root, 'src/guides.json'), 'utf8'))
+const HOME = JSON.parse(readFileSync(join(root, 'src/homeContent.json'), 'utf8'))
+const M = SITE.maintainer
+const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const today = new Date().toISOString().slice(0, 10)
 // Per-page lastmod: a page's date only moves when its generated content changes (scripts/lastmod.json, commit it).
 const lmFile = join(root, 'scripts', 'lastmod.json')
@@ -38,6 +41,8 @@ function jpegSize(file) {
 }
 
 const ORG_ID = SITE.url + '/#organization'
+const PERSON_ID = SITE.url + '/#maintainer'
+const person = { '@type': 'Person', '@id': PERSON_ID, name: M.name, jobTitle: M.role, url: SITE.url + '/about/#maintainer', worksFor: { '@id': ORG_ID } }
 const OG = { url: SITE.url + '/og-image.png', w: 1200, h: 630, alt: 'ReadMesh: be on the same page.' }
 const WEBPAGE_TYPE = { about: 'AboutPage', contact: 'ContactPage', 'use-cases': 'CollectionPage', features: 'CollectionPage' }
 const byslug = Object.fromEntries(PAGES.map((p) => [p.slug, p]))
@@ -57,7 +62,9 @@ function page(p, modified) {
   const u = url(p.slug)
   const crumbs = [['ReadMesh', SITE.url + '/'], ...(p.group === 'usecase' ? [['Use cases', SITE.url + '/use-cases/']] : []), [p.h1, u]]
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
-    { '@context': 'https://schema.org', '@type': WEBPAGE_TYPE[p.slug] ?? 'WebPage', name: p.title, url: u, description: p.desc, inLanguage: 'en', dateModified: modified || undefined, primaryImageOfPage: { '@type': 'ImageObject', url: p.image ? `${SITE.url}/img/${p.image}.jpg` : OG.url }, isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' }, publisher: { '@id': ORG_ID } }]
+    { '@context': 'https://schema.org', '@type': p.article ? 'TechArticle' : (WEBPAGE_TYPE[p.slug] ?? 'WebPage'), ...(p.article ? { headline: p.h1, author: { '@id': PERSON_ID }, mainEntityOfPage: u } : { name: p.title }), url: u, description: p.desc, inLanguage: 'en', dateModified: p.reviewed || modified || undefined, primaryImageOfPage: { '@type': 'ImageObject', url: p.image ? `${SITE.url}/img/${p.image}.jpg` : OG.url }, isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' }, publisher: { '@id': ORG_ID } }]
+  if (p.slug === 'about') ld.push({ '@context': 'https://schema.org', ...person }, { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url + '/', slogan: SITE.mission, founder: { '@id': PERSON_ID }, sameAs: [SITE.repo] })
+  if (p.gqa?.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.gqa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
   if (p.faq) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
   const vid = `<figure class="demo"><video controls preload="none" playsinline width="1280" height="720" poster="${VIDEO.poster}" aria-label="${esc(VIDEO.name)}"><source src="${VIDEO.file}" type="video/mp4" />Your browser cannot play this video. <a href="${VIDEO.file}">Download the ${esc(VIDEO.name)} (MP4, ${VIDEO.duration} seconds)</a>.</video><figcaption>${esc(VIDEO.name)} (${VIDEO.duration} seconds)</figcaption></figure>`
   if (p.video) ld.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: VIDEO.name, description: VIDEO.description, thumbnailUrl: SITE.url + VIDEO.poster, uploadDate: VIDEO.uploadDate, duration: VIDEO.iso, contentUrl: SITE.url + VIDEO.file, inLanguage: 'en', isAccessibleForFree: true })
@@ -88,7 +95,7 @@ function page(p, modified) {
 <meta property="og:type" content="article" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="${SITE.name}" />
-<meta property="article:modified_time" content="${modified}" />
+<meta property="article:modified_time" content="${p.reviewed || modified}" />
 <meta property="og:title" content="${esc(p.title)}" />
 <meta property="og:description" content="${esc(p.desc)}" />
 <meta property="og:url" content="${u}" />
@@ -110,6 +117,7 @@ ${ld.map((x) => `<script type="application/ld+json">${json(x)}</script>`).join('
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">ReadMesh</a></li>${p.group === 'usecase' ? '<li><a href="/use-cases/">Use cases</a></li>' : ''}<li aria-current="page">${esc(p.h1)}</li></ol></nav>
 <h1>${esc(p.h1)}</h1>
 <p class="lead">${esc(p.lead)}</p>
+${p.reviewed ? `<p class="byline">Maintained by <a href="/about/#maintainer">${esc(M.name)}</a>, founder of ReadMesh. Last reviewed <time datetime="${p.reviewed}">${fmtDate(p.reviewed)}</time>. <a href="/about/#corrections">How we keep this accurate</a>.</p>` : ''}
 ${p.video && p.slug === 'demo' ? vid : ''}
 ${figure}
 ${body}${p.video && p.slug !== 'demo' ? '<h2>Watch the demo</h2>' + vid : ''}
@@ -173,9 +181,12 @@ ul.soon{padding-left:1.2em}ul.soon li{color:#4a3f6b}
 .related{margin-top:2.4em;padding-top:1em;border-top:1px solid #e3deee}.related h2{margin-top:.4em;font-size:1.1rem}.related ul{display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;list-style:none}
 .cta{margin-top:2.2em;display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-block;background:#9b2c55;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font:600 16px system-ui,sans-serif}.btn:hover{background:#7d2244}.btn.ghost{background:transparent;color:#9b2c55;border:1px solid #9b2c55}
 footer.site{border-top:1px solid #e3deee;padding:26px 24px;color:#6b6283;font:14.5px system-ui,sans-serif;background:#fff}footer.site .cols{max-width:46rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 56px}footer.site h2{font-size:14px;margin:0 0 6px;color:#241b3d}footer.site ul{list-style:none;margin:0;padding:0}footer.site li{margin:2px 0}footer.site a{color:#4a3f6b;display:inline-block;padding:3px 0}.fine{max-width:46rem;margin:18px auto 0;font-size:13px}
+h3{font-size:1.1rem;margin:1.2em 0 .3em}.answer{font-size:1.1rem;border-left:4px solid #9b2c55;padding:.4em 1em;background:#f3eef8;margin:.8em 0}.byline{font:14px system-ui,sans-serif;color:#6b6283;margin:.2em 0 1em}.byline a{color:#6b6283}
+.tablewrap{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;font:14.5px/1.45 system-ui,sans-serif}th,td{border:1px solid #d9d3e8;padding:8px 10px;text-align:left;vertical-align:top}thead th{background:#f3eef8}tbody th{font-weight:600}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font:15.5px/1.5 system-ui,sans-serif}dl.facts dt{font-weight:600}dl.facts dd{margin:0}ul.sources{font:15px/1.5 system-ui,sans-serif}
 code{font:.9em ui-monospace,monospace;background:#efeaf7;padding:1px 5px;border-radius:4px}
 figure.demo{margin:1.4rem 0}figure.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#241b3d;border-radius:12px}ul.usecases{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}ul.usecases a{display:block;height:100%;padding:14px 16px;border:1px solid #d9d3e8;border-radius:12px;background:#fff;text-decoration:none;color:inherit}ul.usecases a:hover{border-color:#9b2c55}ul.usecases b{display:block;color:#241b3d;margin-bottom:3px}
-@media (prefers-color-scheme:dark){body{background:#17121f;color:#ece8f5}header.site,footer.site{background:#1e1829;border-color:#2e2740}.brand,footer.site h2{color:#ece8f5}header.site nav a,footer.site a{color:#bdb3d6}.lead,ul.soon li{color:#bdb3d6}a{color:#f08bb0}figure img{border-color:#2e2740;box-shadow:none}.related{border-color:#2e2740}code{background:#2a2238}.btn{background:#c24274}.btn.ghost{background:transparent;color:#f08bb0;border-color:#f08bb0}.crumbs ol,.crumbs a,figcaption,.fine{color:#9d93b8}}
+@media (prefers-color-scheme:dark){.answer,thead th{background:#241b3d}th,td{border-color:#2e2740}.byline,.byline a{color:#9d93b8}body{background:#17121f;color:#ece8f5}header.site,footer.site{background:#1e1829;border-color:#2e2740}.brand,footer.site h2{color:#ece8f5}header.site nav a,footer.site a{color:#bdb3d6}.lead,ul.soon li{color:#bdb3d6}a{color:#f08bb0}figure img{border-color:#2e2740;box-shadow:none}.related{border-color:#2e2740}code{background:#2a2238}.btn{background:#c24274}.btn.ghost{background:transparent;color:#f08bb0;border-color:#f08bb0}.crumbs ol,.crumbs a,figcaption,.fine{color:#9d93b8}}
 `)
 
 writeFileSync(join(pub, 'consent.css'), `#rm-consent{position:fixed;left:12px;right:12px;bottom:12px;max-width:38rem;margin:0 auto;z-index:50;background:#fff;color:#241b3d;border:1px solid #cfc7e2;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px rgba(36,27,61,.18);font:14.5px/1.5 system-ui,sans-serif}#rm-consent p{margin:0 0 12px}#rm-consent div{display:flex;gap:10px;justify-content:flex-end}#rm-consent button{font:600 14.5px system-ui,sans-serif;padding:9px 18px;min-height:40px;border-radius:8px;border:1px solid #9b2c55;background:#fff;color:#9b2c55;cursor:pointer}#rm-consent button[data-v=granted]{background:#9b2c55;color:#fff}#rm-consent button:focus-visible{outline:3px solid #241b3d;outline-offset:2px}
@@ -187,6 +198,15 @@ writeFileSync(join(pub, 'llms.txt'), `# ${SITE.name}
 > ${SITE.name} (product: ${SITE.product}) is a free ${SITE.category.toLowerCase()} for reading PDFs and EPUBs and listening to audiobooks together, at the same moment, with other people. One person hosts a room and shares a link; everyone reads or listens together, marks passages and replies in the margin. There are no accounts and no analytics inside the app (the home page and information pages count visits with Google Analytics in a cookieless mode unless you accept, and you can decline), and no ${SITE.name} server stores files, notes or reading activity: the file travels directly from the host's browser to each guest's browser over an encrypted WebRTC peer-to-peer connection.
 
 Important limits: the host's browser is the room, so the host must keep the tab open and the room ends when the host leaves. Peers find each other through public signaling relays and STUN servers, which can see connection metadata such as IP addresses but never contents. The optional AI Assistant (PDF and EPUB only) sends the current page's text to the provider the user chose (Anthropic with their own key, or a local Ollama). The optional Call tab uses Jitsi, so audio and video are not peer-to-peer. Files are limited to 100 MB.
+
+## Facts
+
+- Mission: ${SITE.mission}
+- Licence: MIT (${SITE.license}). Source: ${SITE.repo}. Version: ${SITE.version}.
+- Maintained by ${M.name}, founder of ReadMesh (an open source project, not a registered company).
+- Formats: PDF, EPUB and audio (MP3, M4A, M4B, AAC, OGG, Opus, WAV, FLAC), up to 100 MB, as far as the browser supports them.
+- Not available: screenshot prevention, accounts, class rosters, LMS or single sign-on integration, focus timers, personal libraries, hardware. No accessibility audit has been done.
+- ReadMesh is not affiliated with or endorsed by any educational repository or government platform mentioned on its pages.
 
 ## Product
 
@@ -207,12 +227,34 @@ ${guides.map((g) => `- [${g.name}](${url(g.slug)}): ${g.blurb}`).join('\n')}
 `)
 
 // 5. static homepage block in index.html
+const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join('')
+const homeSections = `<section class="learn" aria-labelledby="what">
+        <h2 id="what">${esc(HOME.what.h)}</h2>
+        <p class="explain">${esc(HOME.what.p)}</p>
+        <h2>${esc(HOME.how.h)}</h2>
+        <ol class="explain">${li(HOME.how.steps)}</ol>
+        <h2>${esc(HOME.formats.h)}</h2>
+        <p class="explain">${esc(HOME.formats.p)}</p>
+        <h2>${esc(HOME.can.h)}</h2>
+        <ul class="explain">${li(HOME.can.items)}</ul>
+        <h2>${esc(HOME.audiences.h)}</h2>
+        <ul class="ways">${HOME.audiences.items.map((a) => `<li><a href="${a.href}"><b>${esc(a.name)}</b><span>${esc(a.text)}</span></a></li>`).join('')}</ul>
+        <h2>${esc(HOME.privacy.h)}</h2>
+        <p class="explain">${esc(HOME.privacy.p)} <a href="/privacy/">${esc(HOME.privacy.link)}</a>.</p>
+        <h2>${esc(HOME.open.h)}</h2>
+        <p class="explain">${esc(HOME.open.p)} <a href="${SITE.repo}" rel="noopener">Source code</a> · <a href="${SITE.license}" rel="noopener">MIT licence</a> · <a href="/about/">About</a></p>
+        <h2>${esc(HOME.limits.h)}</h2>
+        <ul class="explain">${li(HOME.limits.items)}</ul>
+        <h2>${esc(HOME.faq.h)}</h2>
+        ${HOME.faq.qa.map(([q, a]) => `<h3>${esc(q)}</h3><p class="explain">${esc(a)}</p>`).join('')}
+        <p class="explain credit">${esc(HOME.credit)}</p>
+      </section>`
 const home = `<!--seo:static-->
     <main class="home">
       <header class="home-bar"><span class="brand"><b>${SITE.name}</b></span></header>
       <section class="hero"><div class="hero-copy">
-        <h1>ReadMesh: Be on the Same Page</h1>
-        <p class="lead">Read the same page, together. Turn reading into a shared experience. ${SITE.tagline} Open a PDF, EPUB or audiobook, share a link, and read or listen at the same moment. Mark what matters and reply in the margin. Nothing is uploaded to a server: the file goes straight from your browser to theirs.</p>
+        <h1>${esc(HOME.h1)}</h1>
+        <p class="lead">${esc(HOME.lead)}</p>
         <p><a href="#explore">Explore ReadMesh</a></p>
       </div></section>
       <section class="explore" id="explore" aria-labelledby="ways">
@@ -221,9 +263,8 @@ const home = `<!--seo:static-->
         <h2>Built for the way you learn together</h2>
         <ul class="ways">${PAGES.filter((p) => p.group === 'usecase').map((p) => `<li><a href="/${p.slug}/"><b>${esc(p.short)}</b><span>${esc(p.lead)}</span></a></li>`).join('')}</ul>
         <p><a href="/demo/">Watch the demo video</a> or see all <a href="/use-cases/">use cases</a>.</p>
-        <h2>Private by design</h2>
-        <p class="explain">${SITE.name} has no accounts and no analytics inside the app, and no ${SITE.name} server stores your files, notes or reading. Your browser is the room: the document travels directly to your readers over an encrypted peer-to-peer connection. Connection helpers can see network details such as IP addresses, never your documents. <a href="/privacy/">Read exactly what is and is not private</a>.</p>
       </section>
+      ${homeSections}
       <footer class="home-foot"><nav aria-label="Learn more"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="${SITE.repo}" rel="noopener">Source code</a><a href="/privacy/#analytics" data-analytics-choice>Analytics choice</a></nav></footer>
     </main>
     <!--/seo:static-->`
@@ -232,6 +273,12 @@ const idx = join(root, 'index.html')
 let html = readFileSync(idx, 'utf8')
 if (/<!--seo:static-->[\s\S]*?<!--\/seo:static-->/.test(html)) html = html.replace(/<!--seo:static-->[\s\S]*?<!--\/seo:static-->/, () => home)
 else html = html.replace('<div id="root"></div>', () => `<div id="root">\n    ${home}\n    </div>`)
+html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(HOME.title)}</title>`)
+  .replace(/(<meta name="description" content=")[^"]*"/, (_, a) => `${a}${esc(HOME.description)}"`)
+  .replace(/(<meta property="og:title" content=")[^"]*"/, (_, a) => `${a}${esc(HOME.title)}"`)
+  .replace(/(<meta property="og:description" content=")[^"]*"/, (_, a) => `${a}${esc(HOME.description)}"`)
+  .replace(/(<meta name="twitter:title" content=")[^"]*"/, (_, a) => `${a}${esc(HOME.title)}"`)
+  .replace(/(<meta name="twitter:description" content=")[^"]*"/, (_, a) => `${a}${esc(HOME.description)}"`)
 writeFileSync(idx, html)
 
 // 6. sitemap + robots (last, so each URL's lastmod reflects its generated content)
