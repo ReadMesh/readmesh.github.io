@@ -63,7 +63,7 @@ function page(p, modified) {
   const crumbs = [['ReadMesh', SITE.url + '/'], ...(p.group === 'usecase' ? [['Use cases', SITE.url + '/use-cases/']] : []), [p.h1, u]]
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     { '@context': 'https://schema.org', '@type': p.article ? 'TechArticle' : (WEBPAGE_TYPE[p.slug] ?? 'WebPage'), ...(p.article ? { headline: p.h1, author: { '@id': PERSON_ID }, mainEntityOfPage: u } : { name: p.title }), url: u, description: p.desc, inLanguage: 'en', dateModified: p.reviewed || modified || undefined, primaryImageOfPage: { '@type': 'ImageObject', url: p.image ? `${SITE.url}/img/${p.image}.jpg` : OG.url }, isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' }, publisher: { '@id': ORG_ID } }]
-  if (p.slug === 'about') ld.push({ '@context': 'https://schema.org', ...person }, { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url + '/', slogan: SITE.mission, founder: { '@id': PERSON_ID }, sameAs: [SITE.repo] })
+  if (p.slug === 'about') ld.push({ '@context': 'https://schema.org', ...person }, { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url + '/', slogan: SITE.mission, founder: { '@id': PERSON_ID }, sameAs: [SITE.repo, SITE.instagram] })
   if (p.gqa?.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.gqa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
   if (p.faq) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
   const vid = `<figure class="demo"><video controls preload="none" playsinline width="720" height="720" poster="${VIDEO.poster}" aria-label="${esc(VIDEO.name)}"><source src="${VIDEO.file}" type="video/mp4" />Your browser cannot play this video. <a href="${VIDEO.file}">Download the ${esc(VIDEO.name)} (MP4, ${VIDEO.duration} seconds)</a>.</video><figcaption>${esc(VIDEO.name)} (${VIDEO.duration} seconds)</figcaption></figure>`
@@ -224,6 +224,7 @@ ${guides.map((g) => `- [${g.name}](${url(g.slug)}): ${g.blurb}`).join('\n')}
 ## Optional
 
 - [Source code](${SITE.repo}): the open source repository.
+- [Instagram](${SITE.instagram}): updates and short clips (@read_mesh).
 `)
 
 // 5. static homepage block in index.html
@@ -265,7 +266,7 @@ const home = `<!--seo:static-->
         <p><a href="/demo/">Watch the demo video</a> or see all <a href="/use-cases/">use cases</a>.</p>
       </section>
       ${homeSections}
-      <footer class="home-foot"><nav aria-label="Learn more"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="${SITE.repo}" rel="noopener">Source code</a><a href="/privacy/#analytics" data-analytics-choice>Analytics choice</a></nav></footer>
+      <footer class="home-foot"><nav aria-label="Learn more"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="${SITE.repo}" rel="noopener">Source code</a><a href="${SITE.instagram}" rel="noopener">Instagram</a><a href="/privacy/#analytics" data-analytics-choice>Analytics choice</a></nav></footer>
     </main>
     <!--/seo:static-->`
 const homeDate = stamp('/', home)
