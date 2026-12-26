@@ -12,6 +12,7 @@ export const SITE = {
   category: 'Collaborative Reading & Listening Platform',
   tagline: 'Read together. Listen together. Learn together.',
   repo: 'https://github.com/ReadMesh/readmesh.github.io',
+  instagram: 'https://www.instagram.com/read_mesh/',
   issues: 'https://github.com/ReadMesh/readmesh.github.io/issues',
   license: 'https://github.com/ReadMesh/readmesh.github.io/blob/main/LICENSE',
   version: '2.0.0',
@@ -322,6 +323,8 @@ const BASE = [
 <p>ReadMesh is an open source project and does not have a support inbox. The best way to reach us is a public issue: <a href="${SITE.issues}" rel="noopener">github.com/ReadMesh/readmesh.github.io/issues</a>. You need a free GitHub account.</p>
 <h2>What to include</h2>
 <ul><li>What you expected and what happened.</li><li>Your browser and device (for example, Safari on iPad).</li><li>The type and rough size of the file, if it is about reading or listening. Please do not attach private documents.</li></ul>
+<h2>Follow ReadMesh</h2>
+<p>Updates and short clips are posted on Instagram: <a href="${SITE.instagram}" rel="noopener">@read_mesh</a>. Please use GitHub issues, not Instagram messages, for bug reports so they are tracked in public.</p>
 <h2>Security concerns</h2>
 <p>If you find a security problem, please open an issue that describes the area affected without posting exploit details, and say that you would like a private channel.</p>
 <h2>Before you write</h2>

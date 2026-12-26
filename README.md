@@ -12,6 +12,9 @@ Read a PDF or EPUB together: mark it up, discuss it, ask an Assistant, talk over
 
 The host's session (file + marks) is saved in that browser (IndexedDB). Close the tab and **Resume** it later from the home page.
 
+## Follow
+Instagram: [@read_mesh](https://www.instagram.com/read_mesh/). Use GitHub issues for bugs.
+
 ## Develop
 ```
 npm ci

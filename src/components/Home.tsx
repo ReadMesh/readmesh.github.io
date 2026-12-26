@@ -140,7 +140,7 @@ export default function Home({ onEnter, onSettings, invite = '' }: { onEnter: (c
       <HomeSections />
 
       <footer className="home-foot">
-        <nav aria-label="Learn more"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="https://github.com/ReadMesh/readmesh.github.io" rel="noopener">Source code</a><a href="/privacy/#analytics" data-analytics-choice>Analytics choice</a></nav>
+        <nav aria-label="Learn more"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="https://github.com/ReadMesh/readmesh.github.io" rel="noopener">Source code</a><a href="https://www.instagram.com/read_mesh/" rel="noopener">Instagram</a><a href="/privacy/#analytics" data-analytics-choice>Analytics choice</a></nav>
       </footer>
     </main>
   )
